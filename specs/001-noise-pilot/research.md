@@ -103,16 +103,26 @@ constitution requires. Package versions are from `npm view` on 2026-11-29.
 - **Decision**: A Python script (`scripts/td/export_params.py`) runs inside TouchDesigner 2025
   through the TouchDesigner MCP `execute_python_script` tool. For each operator type used in
   the pilot, it creates a temporary operator, reads `op.pars()` (`name`, `label`, `page`,
-  `style`, `menuNames`), deletes the operator, and writes `src/content/generated/tdOperators.ts`
-  as an `as const` object. Content files reference parameters by `tdName`, typed as a union of
-  the exported names. A misspelled or missing name then fails `tsc`, so the existing
-  type-check gate enforces accuracy with no test suite.
+  `style`, `default`, slider range, `menuNames`, tuplets), deletes the operator, and writes
+  `src/content/generated/tdOperators.ts` with one `as const` export per operator type, so the
+  bundle only includes operators that runtime code imports. Content files reference parameters
+  by `tdName`, typed as a union of the exported parameter and tuplet names. A misspelled or
+  missing name then fails `tsc`, so the existing type-check gate enforces accuracy with no
+  test suite.
 - **Rationale**: This uses the type-check gate the constitution already requires. Names come
   from TouchDesigner, not memory.
-- **Open item**: TouchDesigner wasn't running during planning, so exact internal parameter
-  names (e.g. whether Harmonic Gain is `gain`) are unconfirmed. The export task resolves this
-  before content is written. Family colours are captured from TouchDesigner the same way, as
-  screenshots of the OP Create dialog, then tuned in `tokens.css` for AA contrast.
+- **Export result (2026-11-29, TouchDesigner 2025.33230)**: 38 operator types, 1,606
+  parameters. Findings that changed the spec:
+  - The Noise TOP has a **Roughness** parameter (`rough`) as well as Harmonic Gain (`gain`).
+    It's now in FR-003.
+  - "Transform" is a parameter page, not a parameter. The map shows **Transform Order**
+    (`xord`) and **Translate** (tuplet `t` = `tx`, `ty`, `tz`), the one the builds animate.
+  - Internal names: `type`, `seed`, `period`, `harmon`, `spread`, `gain`, `rough`, `exp`,
+    `amp`, `offset`, `mono`, `aspectcorrect`, `xord`, `t`.
+  - Operator type names that differ from a naive guess: `attributecreateSOP`,
+    `environmentlightCOMP`, `toptoCHOP`, `choptoTOP`, `soptoCHOP`, `choptoSOP`.
+- **Family colours** are captured from TouchDesigner separately (T065), then tuned in
+  `tokens.css` for AA contrast.
 
 ## 10. Build result images
 

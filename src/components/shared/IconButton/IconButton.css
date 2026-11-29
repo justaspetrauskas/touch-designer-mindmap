@@ -1,0 +1,20 @@
+.IconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border: var(--size-border) solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--easing-standard);
+}
+
+.IconButton:hover {
+  background: var(--color-bg-muted);
+}
+
+.IconButton svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}

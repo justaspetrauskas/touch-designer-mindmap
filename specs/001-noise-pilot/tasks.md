@@ -59,32 +59,32 @@ description: "Task list for the Noise pilot"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete. T007–T008 need TouchDesigner 2025+ running with the MCP web server on port 9981.
 
-- [ ] T007 Write `scripts/td/export_params.py` to run inside TouchDesigner. For each operator type in a hard-coded list it:
+- [X] T007 Write `scripts/td/export_params.py` to run inside TouchDesigner. For each operator type in a hard-coded list it:
   1. creates a temporary operator in a temporary Base COMP
   2. reads every parameter's `name`, `label`, `page.name`, `style` and `menuNames`
   3. destroys the temporary Base COMP
   4. writes `src/content/generated/tdOperators.ts`
 
-  That file exports the `tdOperators` object `as const`, the TouchDesigner build string as `tdBuild`, and the types `TdOperatorType` and `TdParName<T extends TdOperatorType>`. The hard-coded list holds the operator types of every operator in T018–T020, T022 and T051.
-- [ ] T008 Run `scripts/td/export_params.py` through the TouchDesigner MCP `execute_python_script` tool and commit the generated `src/content/generated/tdOperators.ts`. Then confirm the internal names of the Noise TOP's Type, Seed, Period, Harmonics, Harmonic Spread, Harmonic Gain, Exponent, Amplitude, Offset, Monochrome, Aspect Correct and Transform parameters, and note any that differ from data-model.md examples in `specs/001-noise-pilot/research.md` §9
-- [ ] T009 Define all content types in `src/content/types.ts` per `data-model.md`: `Explainer`, `Family`, `Operator`, `Parameter`, `Concept`, `ComingSoonTopic`, `Lesson` (five required parts, `builds` as a non-empty tuple of ≥ 2), `Build`, `BuildStep`, `SwapCard`, `Goal`, `Link`, and the template-literal `NodeId` types built on `TdOperatorType`/`TdParName`
-- [ ] T010 [P] Create `src/constants/urlParams.ts` (query keys `node`, `lesson`, `build`, `step`, `goal`, `play`, `par`) and `src/constants/families.ts` (family id order `top, chop, sop, pop, dat, mat, comp`)
-- [ ] T011 Implement `src/lib/urlState.ts`, pure functions that parse and serialise the query string per `contracts/url-state.md`. It covers rule 1 (precedence: `goal` > `lesson` > `node`, `play` on top) and rule 3 (ignore orphaned `build`/`step`, clamp `step`). It returns `{ view, unknown }`, where `unknown` lists invalid values for rule 4
-- [ ] T012 Implement `src/hooks/useUrlState.ts` with `useSyncExternalStore`. It subscribes to `popstate` plus an internal emitter fired by its own `push(state)` and `replace(state)` functions (contract rule 5), and reads through `src/lib/urlState.ts`
-- [ ] T013 [P] Implement `src/hooks/useReducedMotion.ts` with `useSyncExternalStore` over `matchMedia('(prefers-reduced-motion: reduce)')`
-- [ ] T014 [P] Create the shared components:
+  That file exports one `as const` object per operator type (so the bundle only includes what runtime code imports), the TouchDesigner build string as `tdBuild`, and the types `TdOperatorType` and `TdParName<T extends TdOperatorType>`. The hard-coded list holds the operator types of every operator in T018–T020, T022 and T051.
+- [X] T008 Run `scripts/td/export_params.py` through the TouchDesigner MCP `execute_python_script` tool and commit the generated `src/content/generated/tdOperators.ts`. Then confirm the internal names of the Noise TOP's parameters listed in FR-003, and note any that differ from data-model.md examples in `specs/001-noise-pilot/research.md` §9
+- [X] T009 Define all content types in `src/content/types.ts` per `data-model.md`: `Explainer`, `Family`, `Operator`, `Parameter`, `Concept`, `ComingSoonTopic`, `Lesson` (five required parts, `builds` as a non-empty tuple of ≥ 2), `Build`, `BuildStep`, `SwapCard`, `Goal`, `Link`, and the template-literal `NodeId` types built on `TdOperatorType`/`TdParName`
+- [X] T010 [P] Create `src/constants/urlParams.ts` (query keys `node`, `lesson`, `build`, `step`, `goal`, `play`, `par`) and `src/constants/families.ts` (family id order `top, chop, sop, pop, dat, mat, comp`)
+- [X] T011 Implement `src/lib/urlState.ts`, pure functions that parse and serialise the query string per `contracts/url-state.md`. It covers rule 1 (precedence: `goal` > `lesson` > `node`, `play` on top) and rule 3 (ignore orphaned `build`/`step`, clamp `step`). It returns `{ view, unknown }`, where `unknown` lists invalid values for rule 4
+- [X] T012 Implement `src/hooks/useUrlState.ts` with `useSyncExternalStore`. It subscribes to `popstate` plus an internal emitter fired by its own `push(state)` and `replace(state)` functions (contract rule 5), and reads through `src/lib/urlState.ts`
+- [X] T013 [P] Implement `src/hooks/useReducedMotion.ts` with `useSyncExternalStore` over `matchMedia('(prefers-reduced-motion: reduce)')`
+- [X] T014 [P] Create the shared components:
   - `src/components/shared/VisuallyHidden/VisuallyHidden.tsx` and `.css`
   - `src/components/shared/IconButton/IconButton.tsx` and `.css`: props are a Lucide icon component, a `label` rendered through `VisuallyHidden`, and `onClick`
   - `src/components/shared/Notice/Notice.tsx` and `.css`: a dismissable one-line notice with `role="status"`
-- [ ] T015 [P] Write `src/content/families.ts`: the 7 `Family` entries with `label`, `fullName` and a plain-language `oneLiner`
-- [ ] T016 Implement `src/lib/contentIndex.ts`. It builds the node tree from the root, families, operators, parameters, concepts and coming-soon topics, and exports:
+- [X] T015 [P] Write `src/content/families.ts`: the 7 `Family` entries with `label`, `fullName` and a plain-language `oneLiner`
+- [X] T016 Implement `src/lib/contentIndex.ts`. It builds the node tree from the root, families, operators, parameters, concepts and coming-soon topics, and exports:
   - `getNode(id)`
   - `getChildren(id)`
   - `getPath(id)` (root → node, for the breadcrumb)
   - `isNodeId(value)`
 
   At module load it throws a descriptive error if any referenced `NodeId` doesn't resolve, or if a build step's `inputs` reference a step that isn't earlier in the same build.
-- [ ] T017 Create the app shell in `src/App.tsx` and `src/App.css` with three regions: a map area, a detail panel area and a top bar (title plus a slot for the goals entry). It renders `Notice` when `useUrlState` reports unknown values. Below the `md` breakpoint the panel is an overlay that can be dismissed, with an `X` `IconButton`
+- [X] T017 Create the app shell in `src/App.tsx` and `src/App.css` with three regions: a map area, a detail panel area and a top bar (title plus a slot for the goals entry). It renders `Notice` when `useUrlState` reports unknown values. Below the `md` breakpoint the panel is an overlay that can be dismissed, with an `X` `IconButton`
 
 **Checkpoint**: Gates pass. Changing the query string by hand changes the parsed view (verify in React DevTools or a temporary render)
 
@@ -92,7 +92,7 @@ description: "Task list for the Noise pilot"
 
 ## Phase 3: User Story 1 - Explore the map and understand any node (Priority: P1) 🎯 MVP
 
-**Goal**: A grid-paper mind map of all families, with the Noise TOP expanded to its 12 parameters, coming-soon topics, focus, breadcrumb, a detail panel and shareable links
+**Goal**: A grid-paper mind map of all families, with the Noise TOP expanded to its 14 parameters, coming-soon topics, focus, breadcrumb, a detail panel and shareable links
 
 **Independent Test**: [quickstart.md](./quickstart.md) checks 1–6. From `/`, reach Noise TOP → Period in ≤ 4 interactions and read its details, then reopen the copied URL in a new tab
 
@@ -134,7 +134,7 @@ description: "Task list for the Noise pilot"
 - [ ] T021 [P] [US1] Write `src/content/concepts.ts` and `src/content/comingSoon.ts`:
   - Concepts (full `Explainer`s): "Pseudo-random noise" under `op:noiseTOP`, and "Converters" (moving data between families) under `root`
   - Coming-soon topics: `soon:audio-reactivity`, `soon:feedback`, `soon:instancing` and `soon:3d-scene`, each with ≥ 2 `willCover` items
-- [ ] T022 [US1] Write `src/content/operators/noiseTOP.ts`: the Noise TOP `Explainer` plus 12 `Parameter` entries (Type, Seed, Period, Harmonics, Harmonic Spread, Harmonic Gain, Exponent, Amplitude, Offset, Monochrome, Aspect Correct, Transform). Each has a `tdName` from the export, `label`, `visualEffect`, and a full `Explainer`. Seed's `insteadOf` explains animating Translate instead
+- [ ] T022 [US1] Write `src/content/operators/noiseTOP.ts`: the Noise TOP `Explainer` plus 14 `Parameter` entries (Type, Seed, Period, Harmonics, Harmonic Spread, Harmonic Gain, Roughness, Exponent, Amplitude, Offset, Monochrome, Aspect Correct, Transform Order, Translate). Each has a `tdName` from the export, `label`, `visualEffect`, and a full `Explainer`. Seed's `insteadOf` explains animating Translate instead
 - [ ] T023 [US1] Register all operator, concept and coming-soon files in `src/lib/contentIndex.ts` so `getChildren('family:top')` and the others return them, and confirm the load-time checks pass
 
 ### Map for User Story 1

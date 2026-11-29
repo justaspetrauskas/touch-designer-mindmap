@@ -48,7 +48,7 @@ There are no other runtime dependencies.
 
 **Scale/Scope**:
 - 1 lesson, 3 builds (~10–20 steps each), 7 swap cards, 1 goal
-- ~25 operator nodes, 12 parameter nodes, 4 coming-soon nodes
+- ~30 operator nodes, 14 parameter nodes, 4 coming-soon nodes
 - About 15 components
 
 ## Constitution Check

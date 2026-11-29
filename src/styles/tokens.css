@@ -99,4 +99,9 @@
   --size-focus-ring: 3px;
   --size-focus-ring-offset: 2px;
   --size-panel-width: 400px;
+  --size-px: 1px;
+  --size-icon: 20px;
+  --size-border: 1px;
+  --size-panel-sheet-height: 70dvh;
+  --size-notice-width: 560px;
 }

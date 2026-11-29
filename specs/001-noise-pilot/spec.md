@@ -34,8 +34,8 @@ read its details. Delivers value with no lesson, playground or goal present.
 2. **Given** a collapsed branch, **When** the visitor activates it, **Then** its children appear;
    activating it again collapses them.
 3. **Given** the Noise TOP is expanded, **When** the visitor views its children, **Then** they see
-   Type, Seed, Period, Harmonics, Harmonic Spread, Harmonic Gain, Exponent, Amplitude, Offset,
-   Monochrome, Aspect Correct and Transform.
+   Type, Seed, Period, Harmonics, Harmonic Spread, Harmonic Gain, Roughness, Exponent,
+   Amplitude, Offset, Monochrome, Aspect Correct, Transform Order and Translate.
 4. **Given** any node, **When** the visitor selects it, **Then** the map focuses it (other
    branches dim), a breadcrumb shows its path from the root, and the detail panel shows its
    one-liner, when to use it, and its "instead of…" entry; "go deeper" content opens only on
@@ -161,8 +161,8 @@ way the matching parameter's description promises.
 - **FR-002**: Every operator used in the Noise lesson's builds and the fabric goal MUST appear
   as a node under its family.
 - **FR-003**: The Noise TOP node MUST expand to its parameters: Type, Seed, Period, Harmonics,
-  Harmonic Spread, Harmonic Gain, Exponent, Amplitude, Offset, Monochrome, Aspect Correct and
-  Transform.
+  Harmonic Spread, Harmonic Gain, Roughness, Exponent, Amplitude, Offset, Monochrome, Aspect
+  Correct, Transform Order and Translate (list confirmed against TouchDesigner 2025.33230).
 - **FR-004**: The map MUST show "coming soon" nodes for audio reactivity, feedback loops,
   instancing and 3D scene basics, visually distinct from available content.
 - **FR-005**: Visitors MUST be able to expand and collapse branches, pan, zoom, reset the view,
