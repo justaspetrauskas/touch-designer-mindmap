@@ -77,4 +77,8 @@
   .App-panelClose {
     display: none;
   }
+
+  .App-main:has(.App-panel--wide) {
+    grid-template-columns: 1fr var(--size-panel-width-wide);
+  }
 }

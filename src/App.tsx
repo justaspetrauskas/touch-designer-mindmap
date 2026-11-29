@@ -1,24 +1,38 @@
 import { X } from 'lucide-react'
 import clsx from 'clsx'
 import DetailPanel from '@/components/DetailPanel/DetailPanel'
+import LessonView from '@/components/LessonView/LessonView'
 import MindMap from '@/components/MindMap/MindMap'
 import IconButton from '@/components/shared/IconButton/IconButton'
 import Notice from '@/components/shared/Notice/Notice'
 import { uiText } from '@/constants/uiText'
-import type { NodeId } from '@/content/types'
+import type { LinkTarget, NodeId } from '@/content/types'
 import { useDismissible } from '@/hooks/useDismissible'
 import { useUrlState } from '@/hooks/useUrlState'
+import { getLesson } from '@/lib/contentIndex'
 import '@/App.css'
 
 export default function App() {
-  const { search, state, push } = useUrlState()
+  const { search, state, push, replace } = useUrlState()
   const notice = useDismissible(search)
   const panel = useDismissible(search)
   const panelOpen = state.view.kind !== 'root' && !panel.dismissed
-  const selectedId: NodeId = state.view.kind === 'node' ? state.view.node : 'root'
+  const { view } = state
+  const lesson = view.kind === 'lesson' ? getLesson(view.lesson) : undefined
+  const selectedId: NodeId = view.kind === 'node' ? view.node : (lesson?.operator ?? 'root')
 
   function handleSelect(id: NodeId) {
     push(id === 'root' ? {} : { node: id })
+  }
+
+  function handleOpenLesson(lessonId: string) {
+    push({ lesson: lessonId })
+  }
+
+  function handleFollow(target: LinkTarget) {
+    if ('node' in target) handleSelect(target.node)
+    else if ('goal' in target) push({ goal: target.goal })
+    else push({ lesson: target.lesson, build: target.build, step: target.build === undefined ? undefined : 0 })
   }
 
   return (
@@ -30,11 +44,26 @@ export default function App() {
         <section className="App-map" aria-label={uiText.mapLabel}>
           <MindMap selectedId={selectedId} onSelect={handleSelect} />
         </section>
-        <aside className={clsx('App-panel', panelOpen && 'App-panel--open')} aria-label={uiText.panelLabel}>
+        <aside
+          className={clsx('App-panel', panelOpen && 'App-panel--open', lesson !== undefined && 'App-panel--wide')}
+          aria-label={uiText.panelLabel}
+        >
           <div className="App-panelClose">
             <IconButton icon={X} label={uiText.closePanel} onClick={panel.dismiss} />
           </div>
-          <DetailPanel selectedId={selectedId} onSelect={handleSelect} />
+          {lesson !== undefined && view.kind === 'lesson' ? (
+            <LessonView
+              lesson={lesson}
+              buildId={view.build}
+              step={view.step}
+              onSelectBuild={(build) => push({ lesson: lesson.id, build, step: 0 })}
+              onStep={(build, step) => replace({ lesson: lesson.id, build, step })}
+              onOpenNode={handleSelect}
+              onFollow={handleFollow}
+            />
+          ) : (
+            <DetailPanel selectedId={selectedId} onSelect={handleSelect} onOpenLesson={handleOpenLesson} />
+          )}
         </aside>
       </main>
       {state.unknown.length > 0 && !notice.dismissed && (

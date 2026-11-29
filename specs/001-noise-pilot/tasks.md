@@ -184,12 +184,12 @@ description: "Task list for the Noise pilot"
 
 ### Content for User Story 2
 
-- [ ] T036 [US2] Create `src/content/lessons/noise.ts` with:
+- [X] T036 [US2] Create `src/content/lessons/noise.ts` with:
   - `concept`: ≤ 4 short paragraphs on pseudo-randomness and determinism (same seed, same pattern)
   - `operator: 'op:noiseTOP'`
   - `further` links to `goal:audio-fabric`, `soon:feedback` and `soon:instancing`
   - an empty-but-typed `builds` placeholder, replaced in T037–T039
-- [ ] T037 [US2] Add the `texture-2d` build to `src/content/lessons/noise.ts`. Steps:
+- [X] T037 [US2] Add the `texture-2d` build to `src/content/lessons/noise.ts`. Steps:
   1. Noise with Monochrome off
   2. Level for colour
   3. a second Noise → Level set to 32-bit mono
@@ -203,19 +203,19 @@ description: "Task list for the Noise pilot"
   11. Out
 
   Animation is on the Noise Translate Z parameter with the expression `absTime.seconds/15`. Each step has `why`, `settings` and `inputs`.
-- [ ] T038 [US2] Add the `displacement-3d` build to `src/content/lessons/noise.ts`:
+- [X] T038 [US2] Add the `displacement-3d` build to `src/content/lessons/noise.ts`:
   - **Map chain:** texture output → Nulls for base colour, emit and height, with Levels (step function for a topographic look) → Normal Map
   - **Scene:** Grid SOP (rows and columns 50) → Attribute Create (Compute Normals and Compute Tangents on) → PBR MAT (base colour, emit, normal and height maps, displacement on) → Geometry COMP (rotate 90/-45)
   - **Lighting and camera:** Environment Light with Movie File In (HDRI), Light (white, intensity 20, shadows on), Camera
   - **Render chain:** Render (1080×1920) → SSAO → RGB Key → Out
 
   Mark the steps where data changes family (the TOP maps feed the MAT) as `converts`.
-- [ ] T039 [US2] Add the `line-animation` build to `src/content/lessons/noise.ts`:
+- [X] T039 [US2] Add the `line-animation` build to `src/content/lessons/noise.ts`:
   - **Noise to normalised data:** Noise → TOP to CHOP (converts TOP→CHOP) → Select (red channel only) → two Analyze nodes (Maximum, Minimum) → Math (normalise using them) → Resample (time slicing off, 1000 samples, absolute)
   - **Anchored Y channel:** Null `ty` → CHOP to TOP (converts) → Composite (Multiply) with a Ramp black at both ends → TOP to CHOP (converts) → Rename to `ty`
   - **Line points:** Line SOP (1000 points) → SOP to CHOP (converts) → Select (`tx`, `tz`)
   - **Shape and clones:** Merge → CHOP to SOP (converts) → Geometry COMP. A Select (`tx`) → Resample (50 samples) → Math (range 0–5) chain renamed `clones` drives instancing Translate X
-- [ ] T040 [US2] Add the 7 `swaps` to `src/content/lessons/noise.ts`, each with `related` node ids:
+- [X] T040 [US2] Add the 7 `swaps` to `src/content/lessons/noise.ts`, each with `related` node ids:
   1. Seed vs Translate for animation
   2. simplex vs other noise types (frame rate)
   3. Noise CHOP vs Noise TOP → TOP to CHOP
@@ -223,29 +223,29 @@ description: "Task list for the Noise pilot"
   5. normal map vs height map
   6. skipping Resample (the line breaks)
   7. a Ramp without black ends (the line ends drift)
-- [ ] T041 [US2] Recreate each build in TouchDesigner through the TouchDesigner MCP (create nodes, set parameters, connect) and check it produces the described result. Fix any step `settings` in `src/content/lessons/noise.ts` that don't reproduce. Then capture each result with `get_top_image` and save it as WebP at `public/images/builds/texture-2d.webp`, `displacement-3d.webp` and `line-animation.webp`, setting each build's `resultImage`. This is the SC-003 check
-- [ ] T042 [US2] Register the lesson in `src/lib/contentIndex.ts` (`getLesson`, `getBuild`) so the load-time checks cover every build step's `operator` and `inputs`
+- [X] T041 [US2] Recreate each build in TouchDesigner through the TouchDesigner MCP (create nodes, set parameters, connect) and check it produces the described result. Fix any step `settings` in `src/content/lessons/noise.ts` that don't reproduce. Then capture each result with `get_top_image` and save it as WebP at `public/images/builds/texture-2d.webp`, `displacement-3d.webp` and `line-animation.webp`, setting each build's `resultImage`. This is the SC-003 check
+- [X] T042 [US2] Register the lesson in `src/lib/contentIndex.ts` (`getLesson`, `getBuild`) so the load-time checks cover every build step's `operator` and `inputs`
 
 ### Step-through for User Story 2
 
-- [ ] T043 [P] [US2] Create `src/constants/network.ts`: column width, row height and node box size for build diagrams
-- [ ] T044 [P] [US2] Implement `src/lib/networkLayout.ts`. It takes a build's steps, sets each step's column to the longest input chain and its row to the order within that column, and returns `{ id, column, row, x, y }` plus edges from `inputs`
-- [ ] T045 [US2] Create `src/components/BuildStepper/BuildNetwork.tsx` and `BuildNetwork.css`. It draws an SVG diagram of steps `0..step` from `networkLayout`:
+- [X] T043 [P] [US2] Create `src/constants/network.ts`: column width, row height and node box size for build diagrams
+- [X] T044 [P] [US2] Implement `src/lib/networkLayout.ts`. It takes a build's steps, sets each step's column to the longest input chain and its row to the order within that column, and returns `{ id, column, row, x, y }` plus edges from `inputs`
+- [X] T045 [US2] Create `src/components/BuildStepper/BuildNetwork.tsx` and `BuildNetwork.css`. It draws an SVG diagram of steps `0..step` from `networkLayout`:
   - each box filled with its `--color-family-*` token and labelled with the operator name
   - converter steps get a two-colour split border (from-family to to-family)
   - the newest step is emphasised
   - an edge runs from each input
   - each box is a button that calls `onOpenOperator(nodeId)`
-- [ ] T046 [US2] Create `src/components/BuildStepper/BuildStepCard.tsx` and `BuildStepCard.css`. It shows the current step's operator label, `why`, its `settings` as a definition list, and a "Converts TOP → CHOP" badge when `converts` is set
-- [ ] T047 [US2] Create `src/components/BuildStepper/BuildStepper.tsx` and `BuildStepper.css`. It has Previous and Next `IconButton`s (Lucide `ChevronLeft`/`ChevronRight`) and a "Step n of m" counter with `aria-live="polite"`. It renders `BuildNetwork` and `BuildStepCard`, and shows the build's `resultImage` with alt text on the last step. Stepping calls `useUrlState().replace({ step })` (contract rule 5)
-- [ ] T048 [P] [US2] Create the lesson parts, each in its own folder under `src/components/LessonView/`:
+- [X] T046 [US2] Create `src/components/BuildStepper/BuildStepCard.tsx` and `BuildStepCard.css`. It shows the current step's operator label, `why`, its `settings` as a definition list, and a "Converts TOP → CHOP" badge when `converts` is set
+- [X] T047 [US2] Create `src/components/BuildStepper/BuildStepper.tsx` and `BuildStepper.css`. It has Previous and Next `IconButton`s (Lucide `ChevronLeft`/`ChevronRight`) and a "Step n of m" counter with `aria-live="polite"`. It renders `BuildNetwork` and `BuildStepCard`, and shows the build's `resultImage` with alt text on the last step. Stepping calls `useUrlState().replace({ step })` (contract rule 5)
+- [X] T048 [P] [US2] Create the lesson parts, each in its own folder under `src/components/LessonView/`:
   - `LessonConcept.tsx`: paragraphs
   - `LessonSwaps.tsx`: cards with choice, alternative, consequence and related-node buttons
   - `LessonFurther.tsx`: links
 
   Each has a matching `.css` file.
-- [ ] T049 [US2] Create `src/components/LessonView/LessonView.tsx` and `LessonView.css`. It renders, in order: concept, an anatomy link ("Explore the parameters" → selects `op:noiseTOP` on the map), the build ladder (a tab list of the 3 builds, the selected one rendered by `BuildStepper`), swaps, and further links
-- [ ] T050 [US2] Wire the lesson into `src/App.tsx` and `src/components/DetailPanel/DetailPanel.tsx`:
+- [X] T049 [US2] Create `src/components/LessonView/LessonView.tsx` and `LessonView.css`. It renders, in order: concept, an anatomy link ("Explore the parameters" → selects `op:noiseTOP` on the map), the build ladder (a tab list of the 3 builds, the selected one rendered by `BuildStepper`), swaps, and further links
+- [X] T050 [US2] Wire the lesson into `src/App.tsx` and `src/components/DetailPanel/DetailPanel.tsx`:
   - the Noise TOP panel gets an "Open the Noise lesson" button that calls `push({ lesson: 'noise' })`
   - URL `lesson`/`build`/`step` render `LessonView` in the panel
   - `onOpenOperator` from `BuildNetwork` calls `push({ node })`

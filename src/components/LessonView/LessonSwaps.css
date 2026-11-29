@@ -1,0 +1,40 @@
+.LessonSwaps-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.LessonSwaps-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-bg-muted);
+  border-left: var(--size-map-line) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+}
+
+.LessonSwaps-choice {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.LessonSwaps-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.LessonSwaps-link {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+  cursor: pointer;
+}

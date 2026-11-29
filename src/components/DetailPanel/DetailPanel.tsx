@@ -3,12 +3,13 @@ import DetailPanelChildren from '@/components/DetailPanel/DetailPanelChildren'
 import DetailPanelBody from '@/components/DetailPanel/DetailPanelBody'
 import { uiText } from '@/constants/uiText'
 import type { NodeId } from '@/content/types'
-import { getChildren, getNode, type MapNode } from '@/lib/contentIndex'
+import { getChildren, getLessonForNode, getNode, type MapNode } from '@/lib/contentIndex'
 import '@/components/DetailPanel/DetailPanel.css'
 
 type DetailPanelProps = {
   selectedId: NodeId
   onSelect: (id: NodeId) => void
+  onOpenLesson: (lessonId: string) => void
 }
 
 function subtitle(node: MapNode): string | undefined {
@@ -28,8 +29,9 @@ function subtitle(node: MapNode): string | undefined {
   }
 }
 
-export default function DetailPanel({ selectedId, onSelect }: DetailPanelProps) {
+export default function DetailPanel({ selectedId, onSelect, onOpenLesson }: DetailPanelProps) {
   const node = getNode(selectedId)
+  const lesson = getLessonForNode(selectedId)
   const children = getChildren(selectedId)
   const sub = subtitle(node)
 
@@ -40,6 +42,11 @@ export default function DetailPanel({ selectedId, onSelect }: DetailPanelProps) 
         <h2 className="DetailPanel-title">{node.label}</h2>
         {sub !== undefined && <p className="DetailPanel-subtitle">{sub}</p>}
       </header>
+      {lesson !== undefined && (
+        <button type="button" className="DetailPanel-lesson" onClick={() => onOpenLesson(lesson.id)}>
+          {uiText.openLesson(node.label)}
+        </button>
+      )}
       <DetailPanelBody node={node} />
       {children.length > 0 ? (
         <DetailPanelChildren nodes={children} onSelect={onSelect} />

@@ -1,0 +1,16 @@
+.LessonFurther-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-5);
+}
+
+.LessonFurther-link {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+  text-align: left;
+  cursor: pointer;
+}

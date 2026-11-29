@@ -1,0 +1,65 @@
+.BuildStepCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.BuildStepCard-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.BuildStepCard-name {
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-bold);
+}
+
+.BuildStepCard-type {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.BuildStepCard-converts {
+  padding: 0 var(--space-2);
+  background: var(--color-bg-muted);
+  border: var(--size-border) solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.BuildStepCard-heading {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.BuildStepCard-defaults {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.BuildStepCard-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+}
+
+.BuildStepCard-setting {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.BuildStepCard-setting dt {
+  min-width: var(--size-setting-label);
+  font-family: var(--font-family-mono);
+}
+
+.BuildStepCard-setting dd {
+  margin: 0;
+}

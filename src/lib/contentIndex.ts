@@ -196,3 +196,13 @@ export const knownContent: KnownContent = {
   isGoal: (goal) => goalById.has(goal),
   isPlaygroundControl: () => false,
 }
+
+export function getLessonForNode(id: NodeId): Lesson | undefined {
+  return lessons.find((lesson) => lesson.operator === id)
+}
+
+export function getOperator(id: OperatorNodeId): AnyOperator {
+  const node = getNode(id)
+  if (node.kind !== 'operator') throw new Error(`"${id}" is not an operator`)
+  return node.operator
+}

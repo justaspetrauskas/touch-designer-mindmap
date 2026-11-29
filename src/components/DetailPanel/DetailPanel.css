@@ -19,3 +19,18 @@
 .DetailPanel-empty {
   color: var(--color-text-muted);
 }
+
+.DetailPanel-lesson {
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-text);
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--color-bg);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.DetailPanel-lesson:hover {
+  background: var(--color-strong-hover);
+}

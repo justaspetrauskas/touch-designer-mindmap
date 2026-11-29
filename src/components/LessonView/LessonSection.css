@@ -1,0 +1,9 @@
+.LessonSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.LessonSection-heading {
+  font-size: var(--font-size-lg);
+}

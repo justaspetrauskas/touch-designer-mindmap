@@ -1,0 +1,115 @@
+.BuildNetwork {
+  overflow-x: auto;
+  padding: var(--space-2);
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--color-grid-line) var(--size-px), transparent var(--size-px)),
+    linear-gradient(90deg, var(--color-grid-line) var(--size-px), transparent var(--size-px));
+  background-size: var(--size-grid-small) var(--size-grid-small);
+  border: var(--size-border) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.BuildNetwork-canvas {
+  max-width: none;
+}
+
+.BuildNetwork-edge {
+  fill: none;
+  stroke: var(--color-map-line);
+  stroke-width: var(--size-map-line);
+}
+
+.BuildNetwork-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.BuildNetwork-box {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
+  stroke-width: var(--size-map-line);
+  rx: var(--radius-sm);
+}
+
+.BuildNetwork-node--top .BuildNetwork-box {
+  stroke: var(--color-family-top);
+}
+
+.BuildNetwork-node--chop .BuildNetwork-box {
+  stroke: var(--color-family-chop);
+}
+
+.BuildNetwork-node--sop .BuildNetwork-box {
+  stroke: var(--color-family-sop);
+}
+
+.BuildNetwork-node--pop .BuildNetwork-box {
+  stroke: var(--color-family-pop);
+}
+
+.BuildNetwork-node--dat .BuildNetwork-box {
+  stroke: var(--color-family-dat);
+}
+
+.BuildNetwork-node--mat .BuildNetwork-box {
+  stroke: var(--color-family-mat);
+}
+
+.BuildNetwork-node--comp .BuildNetwork-box {
+  stroke: var(--color-family-comp);
+}
+
+.BuildNetwork-bar--top {
+  fill: var(--color-family-top);
+}
+
+.BuildNetwork-bar--chop {
+  fill: var(--color-family-chop);
+}
+
+.BuildNetwork-bar--sop {
+  fill: var(--color-family-sop);
+}
+
+.BuildNetwork-bar--pop {
+  fill: var(--color-family-pop);
+}
+
+.BuildNetwork-bar--dat {
+  fill: var(--color-family-dat);
+}
+
+.BuildNetwork-bar--mat {
+  fill: var(--color-family-mat);
+}
+
+.BuildNetwork-bar--comp {
+  fill: var(--color-family-comp);
+}
+
+.BuildNetwork-node--current .BuildNetwork-box {
+  stroke-width: var(--size-map-line-selected);
+  filter: drop-shadow(var(--shadow-network-current));
+}
+
+.BuildNetwork-node:hover .BuildNetwork-box {
+  fill: var(--color-bg-muted);
+}
+
+.BuildNetwork-node:focus-visible .BuildNetwork-box {
+  stroke: var(--color-focus-ring);
+  stroke-width: var(--size-focus-ring);
+}
+
+.BuildNetwork-name {
+  fill: var(--color-text);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.BuildNetwork-type {
+  fill: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}

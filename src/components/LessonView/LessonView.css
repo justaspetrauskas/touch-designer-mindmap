@@ -1,0 +1,51 @@
+.LessonView {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.LessonView-back,
+.LessonView-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+  text-align: left;
+  cursor: pointer;
+}
+
+.LessonView-back svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.LessonView-title {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+}
+
+.LessonView-builds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.LessonView-build {
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-surface);
+  border: var(--size-border) solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.LessonView-build--active {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
