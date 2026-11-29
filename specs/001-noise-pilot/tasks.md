@@ -37,17 +37,17 @@ description: "Task list for the Noise pilot"
 
 **Purpose**: A running, empty Vite + React + TS app with the project conventions in place
 
-- [ ] T001 Scaffold the Vite 8 `react-ts` template into the repo root without touching `.specify/`, `.claude/`, `specs/`, `CLAUDE.md` or `.gitignore`. Add `package.json` scripts `dev`, `build` (`tsc -b && vite build`), `typecheck` (`tsc -b --noEmit`) and `preview`. Set `<title>` in `index.html` to "TouchDesigner Mind Map"
-- [ ] T002 Install the runtime dependencies `d3-hierarchy`, `d3-zoom`, `d3-selection`, `lucide-react` and `clsx`, and the dev dependencies `@types/d3-hierarchy`, `@types/d3-zoom` and `@types/d3-selection`, in `package.json`
-- [ ] T003 [P] Configure the `@/*` → `src/*` alias in `tsconfig.app.json` (`paths`) and in `vite.config.ts` (`resolve.alias` with `fileURLToPath(new URL('./src', import.meta.url))`)
-- [ ] T004 [P] Delete the template demo files (`src/App.css`, `src/index.css`, `src/assets/`, `public/vite.svg`) and strip all comments from the scaffolded `src/main.tsx`, `src/App.tsx` and `vite.config.ts`
-- [ ] T005 [P] Create `src/styles/tokens.css`, starting from `~/.claude/skills/frontend-component-style/assets/tokens.css`. Add project tokens:
+- [X] T001 Scaffold the Vite 8 `react-ts` template into the repo root without touching `.specify/`, `.claude/`, `specs/`, `CLAUDE.md` or `.gitignore`. Add `package.json` scripts `dev`, `build` (`tsc -b && vite build`), `typecheck` (`tsc -b --noEmit`) and `preview`. Set `<title>` in `index.html` to "TouchDesigner Mind Map"
+- [X] T002 Install the runtime dependencies `d3-hierarchy`, `d3-zoom`, `d3-selection`, `lucide-react` and `clsx`, and the dev dependencies `@types/d3-hierarchy`, `@types/d3-zoom` and `@types/d3-selection`, in `package.json`
+- [X] T003 [P] Configure the `@/*` → `src/*` alias in `tsconfig.app.json` (`paths`) and in `vite.config.ts` (`resolve.alias` with `fileURLToPath(new URL('./src', import.meta.url))`)
+- [X] T004 [P] Delete the template demo files (`src/App.css`, `src/index.css`, `src/assets/`, `public/vite.svg`) and strip all comments from the scaffolded `src/main.tsx`, `src/App.tsx` and `vite.config.ts`
+- [X] T005 [P] Create `src/styles/tokens.css`, starting from `~/.claude/skills/frontend-component-style/assets/tokens.css`. Add project tokens:
   - grid paper: `--color-grid-line`, `--size-grid`
   - map: `--color-map-line`, `--color-map-dot`, `--size-map-dot`, `--size-map-line`
   - `--color-family-top`, `-chop`, `-sop`, `-pop`, `-dat`, `-mat` and `-comp`, as provisional values until T065
   - `--color-focus-ring`, `--size-panel-width`
   - breakpoints `sm`, `md` and `lg`
-- [ ] T006 [P] Create `src/styles/global.css` (reset and base element styles, imports `tokens.css`) and import it once in `src/main.tsx`
+- [X] T006 [P] Create `src/styles/global.css` (reset and base element styles, imports `tokens.css`) and import it once in `src/main.tsx`
 
 **Checkpoint**: `npm run dev` shows an empty page, and `npm run typecheck` and `npm run build` pass
 
