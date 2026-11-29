@@ -5,3 +5,4 @@ dist/
 # agent folder can hold private local data; only the Spec Kit skills are shared
 .claude/*
 !.claude/skills/
+*.notes.md

@@ -1,11 +1,13 @@
 <!--
 Sync Impact Report
-- Version change: template → 1.0.0 (initial ratification)
-- Principles added: I. Goal-First Learning; II. One Lesson Shape; III. Verified Against Real
-  TouchDesigner; IV. Content Is Data; V. Show, Don't Tell; VI. Free, Static, Small
-- Sections added: Product Constraints; Development Workflow; Governance
+- Version change: 1.1.0 → 1.2.0 (MINOR: new principle added)
+- Modified principles: none renamed
+- Added principles: VII. Minimal Components, Separate Constants
+- Expanded sections: Product Constraints (styling follows the frontend-component-style
+  convention); Development Workflow (no automated tests for now; Playwright gate removed)
 - Removed sections: none
 - Deferred TODOs: none
+- History: 1.0.0 (2026-11-29) initial ratification; 1.1.0 (2026-11-29) Context7 + Lucide
 -->
 
 # TouchDesigner Mind Map Constitution
@@ -74,12 +76,34 @@ Interactivity exists to make cause and effect visible, not for decoration.
   until shown otherwise).
 - No feature ships "for later": out-of-scope ideas go to the spec backlog.
 
+### VII. Minimal Components, Separate Constants
+
+- Components are minimal: one responsibility each, rendering only. State logic lives in hooks
+  (`src/hooks/`), calculations such as map layout or noise maths live in pure functions
+  (`src/lib/`). A component past ~150 lines or with two distinct sections MUST be split into
+  colocated sub-components.
+- Props are the minimum the component needs; no pass-through prop bags or unused options.
+- Constants live in their own files under `src/constants/` (e.g. `families.ts`, `map.ts`,
+  `playground.ts`), never inline in components: no magic numbers or strings in JSX or hooks.
+- Visual values (colours, spacing, sizes, durations) are CSS tokens in `src/styles/tokens.css`,
+  not TS constants. A value needed in both CSS and TS is defined once in `tokens.css` and
+  mirrored in a constants file kept in sync.
+- Lesson and goal content (`src/content/`) is separate from both constants and components.
+
 ## Product Constraints
 
 - **Audience**: public beginners to TouchDesigner. Writing assumes no prior TD knowledge and
   defines jargon on first use.
 - **Stack**: TypeScript, Vite + React, SVG for the map and network views, raw WebGL for the
   parameter playground (three.js only if a 3D preview is approved in a spec).
+- **Component style**: follows the `frontend-component-style` convention: one folder per
+  component with a matching plain CSS file, component-name-prefixed classes, `shared/` for
+  primitives or anything used twice, token-only styling, `@/` import aliases, no barrel files,
+  and no code comments (explanations go in gitignored `*.notes.md` files).
+- **Icons**: Lucide (`lucide-react`) only, imported per icon. No other icon library or
+  hand-drawn icon SVGs unless Lucide has no fitting glyph. Icon-only controls MUST carry their
+  accessible name on the button (visually hidden text preferred over `aria-label`), never on
+  the icon itself.
 - **Hosting**: Cloudflare Pages free tier (GitHub Pages as fallback); free-tier limits verified
   at plan time.
 - **Pilot scope**: the Noise lesson complete, the top-level family map with later topics shown as
@@ -90,11 +114,16 @@ Interactivity exists to make cause and effect visible, not for decoration.
 
 - Work follows Spec Kit: constitution → `/speckit-specify` → `/speckit-clarify` (when ambiguous)
   → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`.
+- **Library practices come from Context7**: before planning or writing code that uses React or
+  any other library (Vite, d3-hierarchy, Lucide, …), look up current docs and
+  recommended practices through the Context7 MCP rather than relying on memory. Plans record
+  which Context7 library IDs were checked.
 - Specs, plans and tasks live in this repository under `specs/`. This project is an explicit
   exception to the "planning docs live in the vault" rule; the vault holds a pointer note only.
 - Quality gates before merge: type-check passes (which enforces lesson shape), production build
-  passes, Playwright smoke tests for map navigation and the playground pass, and the
-  accessibility checklist is reviewed for any new UI.
+  passes, and the accessibility checklist is reviewed for any new UI.
+- No automated tests for now: specs and tasks MUST NOT generate test tasks. Adding a test suite
+  later is a constitution amendment.
 
 ## Governance
 
@@ -105,4 +134,4 @@ Interactivity exists to make cause and effect visible, not for decoration.
   section, PATCH for wording fixes.
 - `/speckit-analyze` is run before `/speckit-implement` on each feature to check compliance.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
+**Version**: 1.2.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
