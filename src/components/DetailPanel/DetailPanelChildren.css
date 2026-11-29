@@ -1,0 +1,34 @@
+.DetailPanelChildren {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.DetailPanelChildren-heading {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.DetailPanelChildren-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.DetailPanelChildren-item {
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-surface);
+  border: var(--size-border) solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.DetailPanelChildren-item:hover {
+  background: var(--color-bg-muted);
+}

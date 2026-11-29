@@ -1,0 +1,21 @@
+.DetailPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.DetailPanel-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.DetailPanel-title {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+}
+
+.DetailPanel-subtitle,
+.DetailPanel-empty {
+  color: var(--color-text-muted);
+}

@@ -76,8 +76,7 @@ constitution requires. Package versions are from `npm view` on 2026-11-29.
   Ashima Arts implementation, MIT) inside a fractal sum. The parameters map as follows:
   - Period → frequency scale
   - Harmonics → octave count
-  - Harmonic Spread → lacunarity
-  - Harmonic Gain → per-octave gain
+  - Roughness → per-harmonic strength, with a fixed 2× size step between harmonics. In TouchDesigner, Harmonic Spread and Harmonic Gain only apply to the Harmonic Summation type, so they aren't in the Simplex approximation (confirmed in the Noise TOP docs on 2026-11-29)
   - Exponent → `pow` on the normalised value
   - Amplitude and Offset → final scale and bias
   - Monochrome → one channel vs three decorrelated channels

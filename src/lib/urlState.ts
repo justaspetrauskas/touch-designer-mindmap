@@ -97,6 +97,6 @@ export function toSearch(state: UrlParams): string {
     const value = state[key]
     if (value !== undefined && value !== '') params.set(urlParams[key], String(value))
   }
-  const search = params.toString()
+  const search = params.toString().replaceAll('%3A', ':')
   return search === '' ? '' : `?${search}`
 }

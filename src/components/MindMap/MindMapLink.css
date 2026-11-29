@@ -1,0 +1,10 @@
+.MindMapLink {
+  fill: none;
+  stroke: var(--color-map-line);
+  stroke-width: var(--size-map-line);
+  transition: opacity var(--duration-base) var(--easing-standard);
+}
+
+.MindMapLink--dimmed {
+  opacity: var(--opacity-map-dimmed);
+}

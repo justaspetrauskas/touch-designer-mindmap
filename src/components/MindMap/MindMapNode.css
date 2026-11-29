@@ -1,0 +1,95 @@
+.MindMapNode {
+  cursor: pointer;
+  outline: none;
+  transition: opacity var(--duration-base) var(--easing-standard);
+}
+
+.MindMapNode-hit {
+  fill: transparent;
+  stroke: none;
+  rx: var(--radius-sm);
+}
+
+.MindMapNode:hover .MindMapNode-hit {
+  fill: var(--color-bg-muted);
+}
+
+.MindMapNode:focus-visible .MindMapNode-hit {
+  stroke: var(--color-focus-ring);
+  stroke-width: var(--size-focus-ring);
+}
+
+.MindMapNode-label {
+  fill: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+}
+
+.MindMapNode-line {
+  stroke: var(--color-map-line);
+  stroke-width: var(--size-map-line);
+}
+
+.MindMapNode-dot {
+  fill: var(--color-map-dot);
+}
+
+.MindMapNode--root .MindMapNode-label {
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.MindMapNode--root .MindMapNode-dot {
+  fill: var(--color-map-root-dot-fill);
+  stroke: var(--color-map-dot);
+  stroke-width: var(--size-map-line);
+}
+
+.MindMapNode--top .MindMapNode-dot {
+  fill: var(--color-family-top);
+}
+
+.MindMapNode--chop .MindMapNode-dot {
+  fill: var(--color-family-chop);
+}
+
+.MindMapNode--sop .MindMapNode-dot {
+  fill: var(--color-family-sop);
+}
+
+.MindMapNode--pop .MindMapNode-dot {
+  fill: var(--color-family-pop);
+}
+
+.MindMapNode--dat .MindMapNode-dot {
+  fill: var(--color-family-dat);
+}
+
+.MindMapNode--mat .MindMapNode-dot {
+  fill: var(--color-family-mat);
+}
+
+.MindMapNode--comp .MindMapNode-dot {
+  fill: var(--color-family-comp);
+}
+
+.MindMapNode--soon .MindMapNode-line {
+  stroke-dasharray: var(--size-map-dash);
+}
+
+.MindMapNode--soon .MindMapNode-label {
+  fill: var(--color-text-muted);
+  font-style: italic;
+}
+
+.MindMapNode--selected .MindMapNode-label {
+  font-weight: var(--font-weight-bold);
+}
+
+.MindMapNode--selected .MindMapNode-line {
+  stroke-width: var(--size-map-line-selected);
+}
+
+.MindMapNode--dimmed {
+  opacity: var(--opacity-map-dimmed);
+}

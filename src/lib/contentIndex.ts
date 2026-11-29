@@ -1,4 +1,6 @@
 import { familyOrder } from '@/constants/families'
+import { comingSoon } from '@/content/comingSoon'
+import { concepts } from '@/content/concepts'
 import { families } from '@/content/families'
 import type {
   AnyOperator,
@@ -81,6 +83,14 @@ for (const operator of operators) {
       operator,
     })
   }
+}
+
+for (const concept of concepts) {
+  addNode({ kind: 'concept', id: concept.id, label: concept.label, parent: concept.parent, concept })
+}
+
+for (const topic of comingSoon) {
+  addNode({ kind: 'soon', id: topic.id, label: topic.label, parent: 'root', topic })
 }
 
 const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]))

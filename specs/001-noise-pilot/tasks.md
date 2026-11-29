@@ -98,7 +98,7 @@ description: "Task list for the Noise pilot"
 
 ### Content for User Story 1
 
-- [ ] T018 [P] [US1] Write TOP operator files in `src/content/operators/`, one file per operator. Each is a full `Explainer` with `docsUrl` set to the operator's `docs.derivative.ca` page. The operators are:
+- [X] T018 [P] [US1] Write TOP operator files in `src/content/operators/`, one file per operator. Each is a full `Explainer` with `docsUrl` set to the operator's `docs.derivative.ca` page. The operators are:
   - Noise
   - Level
   - Constant
@@ -116,7 +116,7 @@ description: "Task list for the Noise pilot"
   - CHOP to TOP
 
   `noiseTOP.ts` comes in T022.
-- [ ] T019 [P] [US1] Write CHOP operator files in `src/content/operators/`, one file per operator, each a full `Explainer` with `docsUrl`. The operators are:
+- [X] T019 [P] [US1] Write CHOP operator files in `src/content/operators/`, one file per operator, each a full `Explainer` with `docsUrl`. The operators are:
   - Select
   - Analyze
   - Math
@@ -126,48 +126,48 @@ description: "Task list for the Noise pilot"
   - Merge
   - Noise CHOP (needed by a swap card)
   - SOP to CHOP
-- [ ] T020 [P] [US1] Write SOP, POP, MAT and COMP operator files in `src/content/operators/`, one file per operator, each a full `Explainer` with `docsUrl`:
+- [X] T020 [P] [US1] Write SOP, POP, MAT and COMP operator files in `src/content/operators/`, one file per operator, each a full `Explainer` with `docsUrl`:
   - SOPs: Grid, Attribute Create, Line, CHOP to SOP
   - POP: Noise POP (the GPU geometry path, per constitution III)
   - MAT: PBR
   - COMPs: Geometry, Camera, Light, Environment Light
-- [ ] T021 [P] [US1] Write `src/content/concepts.ts` and `src/content/comingSoon.ts`:
+- [X] T021 [P] [US1] Write `src/content/concepts.ts` and `src/content/comingSoon.ts`:
   - Concepts (full `Explainer`s): "Pseudo-random noise" under `op:noiseTOP`, and "Converters" (moving data between families) under `root`
   - Coming-soon topics: `soon:audio-reactivity`, `soon:feedback`, `soon:instancing` and `soon:3d-scene`, each with ≥ 2 `willCover` items
-- [ ] T022 [US1] Write `src/content/operators/noiseTOP.ts`: the Noise TOP `Explainer` plus 14 `Parameter` entries (Type, Seed, Period, Harmonics, Harmonic Spread, Harmonic Gain, Roughness, Exponent, Amplitude, Offset, Monochrome, Aspect Correct, Transform Order, Translate). Each has a `tdName` from the export, `label`, `visualEffect`, and a full `Explainer`. Seed's `insteadOf` explains animating Translate instead
-- [ ] T023 [US1] Register all operator, concept and coming-soon files in `src/lib/contentIndex.ts` so `getChildren('family:top')` and the others return them, and confirm the load-time checks pass
+- [X] T022 [US1] Write `src/content/operators/noiseTOP.ts`: the Noise TOP `Explainer` plus 14 `Parameter` entries (Type, Seed, Period, Harmonics, Harmonic Spread, Harmonic Gain, Roughness, Exponent, Amplitude, Offset, Monochrome, Aspect Correct, Transform Order, Translate). Each has a `tdName` from the export, `label`, `visualEffect`, and a full `Explainer`. Seed's `insteadOf` explains animating Translate instead
+- [X] T023 [US1] Register all operator, concept and coming-soon files in `src/lib/contentIndex.ts` so `getChildren('family:top')` and the others return them, and confirm the load-time checks pass
 
 ### Map for User Story 1
 
-- [ ] T024 [P] [US1] Create `src/constants/map.ts`: node size `[rowHeight, columnWidth]`, zoom `scaleExtent`, root and child dot radii, and the label offset above the line
-- [ ] T025 [P] [US1] Implement `src/lib/linkPath.ts`. It exports `linkPath(x0, y0, x1, y1)`, which returns the one-line horizontal cubic Bézier `M x0,y0 C mx,y0 mx,y1 x1,y1`
-- [ ] T026 [US1] Implement `src/lib/mapLayout.ts`. It takes the root id and a set of expanded ids, builds a `d3-hierarchy` tree of only the visible nodes, and runs `tree().nodeSize(...)` with x and y swapped for a left-to-right layout. It returns positioned nodes `{ id, x, y, depth, hasChildren, isExpanded }` and links `{ source, target, path }`
-- [ ] T027 [US1] Implement `src/hooks/useExpandedNodes.ts`. It holds the set of expanded node ids, starting with the root's path to the selected node expanded, and exposes `toggle(id)` and `expandPath(id)`
-- [ ] T028 [US1] Implement `src/hooks/useMapZoom.ts`. It attaches `d3-zoom` to an SVG ref with `scaleExtent` from `src/constants/map.ts`, and exposes:
+- [X] T024 [P] [US1] Create `src/constants/map.ts`: node size `[rowHeight, columnWidth]`, zoom `scaleExtent`, root and child dot radii, and the label offset above the line
+- [X] T025 [P] [US1] Implement `src/lib/linkPath.ts`. It exports `linkPath(x0, y0, x1, y1)`, which returns the one-line horizontal cubic Bézier `M x0,y0 C mx,y0 mx,y1 x1,y1`
+- [X] T026 [US1] Implement `src/lib/mapLayout.ts`. It takes the root id and a set of expanded ids, builds a `d3-hierarchy` tree of only the visible nodes, and runs `tree().nodeSize(...)` with x and y swapped for a left-to-right layout. It returns positioned nodes `{ id, x, y, depth, hasChildren, isExpanded }` and links `{ source, target, path }`
+- [X] T027 [US1] Implement `src/hooks/useExpandedNodes.ts`. It holds the set of expanded node ids, starting with the root's path to the selected node expanded, and exposes `toggle(id)` and `expandPath(id)`
+- [X] T028 [US1] Implement `src/hooks/useMapZoom.ts`. It attaches `d3-zoom` to an SVG ref with `scaleExtent` from `src/constants/map.ts`, and exposes:
   - `reset()`, which fits the root into view
   - `focus(x, y)`, which centres a node
   - keyboard handling: `+`/`-` zoom, arrow keys pan, `0` resets
 
   Transitions are skipped when `useReducedMotion()` is true. It returns the current transform for rendering.
-- [ ] T029 [US1] Create `src/components/MindMap/MindMapLink.tsx` and `MindMapLink.css`, which render one link path in `--color-map-line`
-- [ ] T030 [US1] Create `src/components/MindMap/MindMapNode.tsx` and `MindMapNode.css`. Each node is a horizontal line with its label above and a dot at the line's end. The root dot is hollow and child dots are filled. The node is a focusable `<button>`-role SVG group with `aria-expanded` when it has children. A separate expand control toggles children. Modifier classes cover selected, dimmed (not on the selected path) and coming-soon (dashed line, muted label)
-- [ ] T031 [US1] Create `src/components/MindMap/MindMap.tsx` and `MindMap.css`. It draws a full-size SVG with the grid-paper background from tokens and renders the links and nodes from `mapLayout`. It takes props `selectedId` and `onSelect(id)`, and adds a "Reset view" `IconButton` (Lucide `Maximize`) wired to `useMapZoom().reset`
-- [ ] T032 [P] [US1] Create `src/components/Breadcrumb/Breadcrumb.tsx` and `Breadcrumb.css`. It renders `getPath(selectedId)` as a `<nav aria-label="Breadcrumb">` list of buttons that call `onSelect`
+- [X] T029 [US1] Create `src/components/MindMap/MindMapLink.tsx` and `MindMapLink.css`, which render one link path in `--color-map-line`
+- [X] T030 [US1] Create `src/components/MindMap/MindMapNode.tsx` and `MindMapNode.css`. Each node is a horizontal line with its label above and a dot at the line's end. The root dot is hollow and child dots are filled. The node is a focusable `<button>`-role SVG group with `aria-expanded` when it has children. Activating an unselected node selects it (which expands it); activating the selected node toggles its children, so each node is one keyboard stop. Modifier classes cover selected, dimmed (not on the selected path) and coming-soon (dashed line, muted label)
+- [X] T031 [US1] Create `src/components/MindMap/MindMap.tsx` and `MindMap.css`. It draws a full-size SVG with the grid-paper background from tokens and renders the links and nodes from `mapLayout`. It takes props `selectedId` and `onSelect(id)`, and adds a "Reset view" `IconButton` (Lucide `Maximize`) wired to `useMapZoom().reset`
+- [X] T032 [P] [US1] Create `src/components/Breadcrumb/Breadcrumb.tsx` and `Breadcrumb.css`. It renders `getPath(selectedId)` as a `<nav aria-label="Breadcrumb">` list of buttons that call `onSelect`
 
 ### Detail panel for User Story 1
 
-- [ ] T033 [US1] Create `src/components/DetailPanel/DetailPanelExplainer.tsx` and `DetailPanelExplainer.css`. In order, it shows:
+- [X] T033 [US1] Create `src/components/DetailPanel/DetailPanelExplainer.tsx` and `DetailPanelExplainer.css`. In order, it shows:
   1. one-liner
   2. "When to use"
   3. "Instead of…": alternative and consequence, or the explicit `none` text
   4. a `<details>` "Go deeper" section, only when `deeper` exists
   5. a docs link (Lucide `ExternalLink`, opens in a new tab with `rel="noreferrer"`)
-- [ ] T034 [US1] Create `src/components/DetailPanel/DetailPanel.tsx` and `DetailPanel.css`. It shows the breadcrumb, then switches on node kind:
+- [X] T034 [US1] Create `src/components/DetailPanel/DetailPanel.tsx` and `DetailPanel.css`. It shows the breadcrumb, then switches on node kind:
   - root: welcome text
   - family: one-liner plus its operators as buttons
   - operator, parameter or concept: `DetailPanelExplainer`
   - coming soon: "Coming soon" plus the `willCover` list
-- [ ] T035 [US1] Wire selection in `src/App.tsx`:
+- [X] T035 [US1] Wire selection in `src/App.tsx`:
   - selecting a node on the map or breadcrumb calls `useUrlState().push({ node })`
   - the URL `node` drives `MindMap selectedId`, `useExpandedNodes().expandPath` and `useMapZoom().focus`
   - an unknown `node` shows the root plus `Notice` (contract rule 4)
@@ -277,9 +277,9 @@ description: "Task list for the Noise pilot"
 
 **Independent Test**: quickstart checks 10–11. Move every control and see an immediate change. Seed jumps, Translate flows. Without WebGL2, a fallback is shown
 
-- [ ] T057 [P] [US4] Create `src/constants/playground.ts`. It holds the control ids (`seed`, `period`, `harmonics`, `spread`, `gain`, `exponent`, `amplitude`, `offset`, `monochrome`, `translateZ`, `animate`), each with a TouchDesigner label, min, max, step and default matching the Noise TOP defaults from the export, plus the canvas resolution
+- [ ] T057 [P] [US4] Create `src/constants/playground.ts`. It holds the control ids (`seed`, `period`, `harmonics`, `roughness`, `exponent`, `amplitude`, `offset`, `monochrome`, `translateZ`, `animate`), each with a TouchDesigner label, min, max, step and default matching the Noise TOP defaults from the export, plus the canvas resolution
 - [ ] T058 [P] [US4] Implement `src/lib/noiseShader.ts`. It exports vertex and fragment GLSL ES 3.0 source strings: a full-screen triangle, and 3D simplex noise (Stefan Gustavson / Ashima Arts, MIT) summed over harmonics with these mappings:
-  - spread as lacunarity and gain as per-octave gain
+  - a fixed 2× step between harmonics, with roughness as the per-harmonic strength (TouchDesigner's own falloff for non-Harmonic-Summation types)
   - exponent applied with `pow`
   - amplitude and offset as final scale and bias
   - monochrome vs three decorrelated channels

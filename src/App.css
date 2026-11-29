@@ -22,6 +22,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 1fr;
+  grid-template-rows: 1fr auto;
   min-height: 0;
 }
 
@@ -31,9 +32,6 @@
 }
 
 .App-panel {
-  position: fixed;
-  inset: auto 0 0 0;
-  z-index: var(--z-modal);
   display: none;
   max-height: var(--size-panel-sheet-height);
   overflow-y: auto;
@@ -64,11 +62,12 @@
 @media (min-width: 768px) {
   .App-main {
     grid-template-columns: 1fr var(--size-panel-width);
+    grid-template-rows: 1fr;
   }
 
   .App-panel {
-    position: static;
     display: block;
+    min-height: 0;
     max-height: none;
     border-top: 0;
     border-left: var(--size-border) solid var(--color-border);

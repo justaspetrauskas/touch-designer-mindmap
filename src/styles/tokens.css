@@ -83,8 +83,8 @@
   --color-map-dot: var(--color-gray-900);
   --color-map-root-dot-fill: var(--color-white);
   --size-map-line: 2px;
-  --size-map-dot: 8px;
-  --size-map-root-dot: 10px;
+  --size-map-line-selected: 3px;
+  --size-map-dash: 6 4;
   --opacity-map-dimmed: 0.3;
 
   --color-family-top: var(--color-purple-500);
@@ -101,7 +101,9 @@
   --size-panel-width: 400px;
   --size-px: 1px;
   --size-icon: 20px;
+  --size-icon-sm: 16px;
+  --letter-spacing-caps: 0.04em;
   --size-border: 1px;
-  --size-panel-sheet-height: 70dvh;
+  --size-panel-sheet-height: 55dvh;
   --size-notice-width: 560px;
 }

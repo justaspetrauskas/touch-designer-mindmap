@@ -1,0 +1,67 @@
+.DetailPanelExplainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.DetailPanelExplainer-oneLiner {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-tight);
+}
+
+.DetailPanelExplainer-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.DetailPanelExplainer-heading {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.DetailPanelExplainer-insteadOf {
+  padding: var(--space-3);
+  background: var(--color-bg-muted);
+  border-left: var(--size-map-line) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.DetailPanelExplainer-swap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.DetailPanelExplainer-swap dd {
+  margin: 0 0 var(--space-2);
+}
+
+.DetailPanelExplainer-swap dd:last-child {
+  margin-bottom: 0;
+}
+
+.DetailPanelExplainer-summary {
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.DetailPanelExplainer-deeper p {
+  margin-top: var(--space-2);
+}
+
+.DetailPanelExplainer-docs {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  color: var(--color-primary-hover);
+}
+
+.DetailPanelExplainer-docs svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}

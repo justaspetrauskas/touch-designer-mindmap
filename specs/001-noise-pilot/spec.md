@@ -210,8 +210,10 @@ way the matching parameter's description promises.
 **Playground**
 
 - **FR-021**: The playground MUST render a live noise image controlled by sliders and toggles
-  named after the Noise TOP parameters it supports (at least Seed, Period, Harmonics, Harmonic
-  Spread, Harmonic Gain, Exponent, Amplitude, Offset, Monochrome and a Translate/time control).
+  named after the Noise TOP parameters it supports (at least Seed, Period, Harmonics, Roughness,
+  Exponent, Amplitude, Offset, Monochrome and a Translate/time control). Harmonic Spread and
+  Harmonic Gain are left out because they only apply to the Harmonic Summation type, and the
+  playground approximates Simplex.
 - **FR-022**: The playground MUST be labelled as an approximation of TouchDesigner's output.
 - **FR-023**: The playground MUST be reachable from the Noise lesson and from each supported
   parameter's detail panel, highlighting that parameter's control.

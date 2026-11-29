@@ -1,9 +1,30 @@
 export const uiText = {
   appTitle: 'TouchDesigner Mind Map',
   mapLabel: 'Mind map',
+  mapInstructions:
+    'TouchDesigner mind map. Drag or use arrow keys to pan, plus and minus to zoom, 0 to reset. Select a topic to read about it.',
+  resetView: 'Reset view',
+  breadcrumbLabel: 'Breadcrumb',
+  whenToUse: 'When to use it',
+  alternative: 'The alternative',
+  whatHappens: 'What happens then',
+  visualEffect: 'What you will see',
+  goDeeper: 'Go deeper',
+  docsLink: 'TouchDesigner documentation',
+  opensInNewTab: '(opens in a new tab)',
+  explore: 'Explore',
+  welcomeBody:
+    'Start anywhere on the map. Each topic says what it is, when to use it, and what happens if you pick the obvious alternative instead.',
+  familySubtitle: (fullName: string) => fullName,
+  operatorSubtitle: (family: string) => `${family} operator`,
+  parameterSubtitle: (operator: string) => `Parameter of the ${operator}`,
+  conceptSubtitle: 'Concept',
+  comingSoon: 'Coming soon',
+  willCover: 'This lesson will cover:',
+  noChildrenYet: 'None of this family’s operators are used in the guide yet.',
   panelLabel: 'Details',
   closePanel: 'Close details',
   dismissNotice: 'Dismiss notice',
   unknownLink: (values: string[]) =>
-    `Couldn't find ${values.map((value) => `"${value}"`).join(', ')}, so you're back at the start.`,
+    `Couldn't find ${values.map((value) => `'${value}'`).join(', ')}, so you're back at the start.`,
 } as const
