@@ -93,3 +93,11 @@
 .MindMapNode--dimmed {
   opacity: var(--opacity-map-dimmed);
 }
+
+.MindMapNode--highlighted .MindMapNode-label {
+  font-weight: var(--font-weight-bold);
+}
+
+.MindMapNode--highlighted .MindMapNode-hit {
+  fill: var(--color-highlight);
+}

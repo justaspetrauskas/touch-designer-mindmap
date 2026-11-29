@@ -8,11 +8,12 @@ import '@/components/MindMap/MindMapNode.css'
 type MindMapNodeProps = {
   item: PositionedNode
   selected: boolean
+  highlighted: boolean
   dimmed: boolean
   onActivate: (id: NodeId) => void
 }
 
-export default function MindMapNode({ item, selected, dimmed, onActivate }: MindMapNodeProps) {
+export default function MindMapNode({ item, selected, highlighted, dimmed, onActivate }: MindMapNodeProps) {
   const { node, x, y, lineLength, hasChildren, isExpanded } = item
   const family = familyOf(node)
   const isRoot = node.kind === 'root'
@@ -31,6 +32,7 @@ export default function MindMapNode({ item, selected, dimmed, onActivate }: Mind
         node.kind === 'soon' && 'MindMapNode--soon',
         family !== undefined && `MindMapNode--${family}`,
         selected && 'MindMapNode--selected',
+        highlighted && 'MindMapNode--highlighted',
         dimmed && 'MindMapNode--dimmed',
       )}
       transform={`translate(${x}, ${y})`}

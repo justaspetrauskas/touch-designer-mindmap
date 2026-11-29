@@ -76,6 +76,21 @@ export function relatedIds(selectedId: NodeId): Set<NodeId> {
   return new Set<NodeId>([...getPath(selectedId).map((n) => n.id), ...getChildren(selectedId).map((n) => n.id)])
 }
 
+export function routeIds(ids: NodeId[]): Set<NodeId> {
+  return new Set<NodeId>(ids.flatMap((id) => getPath(id).map((n) => n.id)))
+}
+
+export function layoutBounds(layout: MapLayout, ids: Iterable<NodeId>) {
+  const items = [...ids].map((id) => layout.byId.get(id)).filter((item) => item !== undefined)
+  if (items.length === 0) return undefined
+  return {
+    minX: Math.min(...items.map((item) => item.x)),
+    maxX: Math.max(...items.map((item) => item.x + item.lineLength)),
+    minY: Math.min(...items.map((item) => item.y)),
+    maxY: Math.max(...items.map((item) => item.y)),
+  }
+}
+
 export function familyOf(node: MapNode): FamilyId | undefined {
   switch (node.kind) {
     case 'family':

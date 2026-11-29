@@ -70,6 +70,18 @@ export function useMapZoom() {
     apply(zoomIdentity.translate(tx, ty).scale(k))
   }
 
+  function fit(bounds: { minX: number; maxX: number; minY: number; maxY: number }) {
+    const svg = svgRef.current
+    if (svg === null) return
+    const width = bounds.maxX - bounds.minX + mapZoom.fitPadding * 2
+    const height = bounds.maxY - bounds.minY + mapZoom.fitPadding * 2
+    const [minScale] = mapZoom.scaleExtent
+    const k = Math.max(minScale, Math.min(mapZoom.fitMaxScale, svg.clientWidth / width, svg.clientHeight / height))
+    const centreX = (bounds.minX + bounds.maxX) / 2
+    const centreY = (bounds.minY + bounds.maxY) / 2
+    apply(zoomIdentity.translate(svg.clientWidth / 2 - centreX * k, svg.clientHeight / 2 - centreY * k).scale(k))
+  }
+
   function handleKeyDown(event: KeyboardEvent<SVGSVGElement>) {
     const svg = svgRef.current
     const behavior = behaviorRef.current
@@ -91,5 +103,5 @@ export function useMapZoom() {
     event.preventDefault()
   }
 
-  return { svgRef, viewportRef, reset, focus, handleKeyDown }
+  return { svgRef, viewportRef, reset, focus, fit, handleKeyDown }
 }

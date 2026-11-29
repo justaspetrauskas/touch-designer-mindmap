@@ -2,17 +2,18 @@ import { useState } from 'react'
 import type { NodeId } from '@/content/types'
 import { getPath } from '@/lib/contentIndex'
 
-function pathIds(id: NodeId): NodeId[] {
-  return getPath(id).map((node) => node.id)
+function pathIds(ids: NodeId[]): NodeId[] {
+  return ids.flatMap((id) => getPath(id).map((node) => node.id))
 }
 
-export function useExpandedNodes(selectedId: NodeId) {
-  const [expanded, setExpanded] = useState<ReadonlySet<NodeId>>(() => new Set(pathIds(selectedId)))
-  const [syncedId, setSyncedId] = useState(selectedId)
+export function useExpandedNodes(revealIds: NodeId[]) {
+  const revealKey = revealIds.join('|')
+  const [expanded, setExpanded] = useState<ReadonlySet<NodeId>>(() => new Set(pathIds(revealIds)))
+  const [syncedKey, setSyncedKey] = useState(revealKey)
 
-  if (syncedId !== selectedId) {
-    setSyncedId(selectedId)
-    setExpanded((prev) => new Set([...prev, ...pathIds(selectedId)]))
+  if (syncedKey !== revealKey) {
+    setSyncedKey(revealKey)
+    setExpanded((prev) => new Set([...prev, ...pathIds(revealIds)]))
   }
 
   function toggle(id: NodeId) {

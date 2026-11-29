@@ -7,32 +7,42 @@ import { uiText } from '@/constants/uiText'
 import type { NodeId } from '@/content/types'
 import { useExpandedNodes } from '@/hooks/useExpandedNodes'
 import { useMapZoom } from '@/hooks/useMapZoom'
-import { layoutMap, relatedIds } from '@/lib/mapLayout'
+import { layoutBounds, layoutMap, relatedIds, routeIds } from '@/lib/mapLayout'
 import { measureLabel } from '@/lib/measureLabel'
 import '@/components/MindMap/MindMap.css'
 
 type MindMapProps = {
   selectedId: NodeId
+  highlightedIds: NodeId[]
   onSelect: (id: NodeId) => void
 }
 
-export default function MindMap({ selectedId, onSelect }: MindMapProps) {
-  const { expanded, toggle } = useExpandedNodes(selectedId)
+export default function MindMap({ selectedId, highlightedIds, onSelect }: MindMapProps) {
+  const isRoute = highlightedIds.length > 0
+  const revealIds = isRoute ? highlightedIds : [selectedId]
+  const revealKey = revealIds.join('|')
+  const { expanded, toggle } = useExpandedNodes(revealIds)
   const layout = useMemo(() => layoutMap(expanded, measureLabel), [expanded])
-  const related = useMemo(() => relatedIds(selectedId), [selectedId])
-  const { svgRef, viewportRef, reset, focus, handleKeyDown } = useMapZoom()
+  const related = useMemo(
+    () => (isRoute ? routeIds(highlightedIds) : relatedIds(selectedId)),
+    [isRoute, highlightedIds, selectedId],
+  )
+  const highlighted = useMemo(() => new Set(highlightedIds), [highlightedIds])
+  const { svgRef, viewportRef, reset, focus, fit, handleKeyDown } = useMapZoom()
 
-  const focusSelected = useEffectEvent(() => {
+  const revealNodes = useEffectEvent(() => {
+    const bounds = isRoute ? layoutBounds(layout, highlightedIds) : undefined
     const item = layout.byId.get(selectedId)
-    if (selectedId === 'root' || item === undefined) reset()
+    if (bounds !== undefined) fit(bounds)
+    else if (selectedId === 'root' || item === undefined) reset()
     else focus(item.x, item.y)
   })
 
   useEffect(() => {
-    focusSelected()
-  }, [selectedId])
+    revealNodes()
+  }, [revealKey])
 
-  const isDimmed = (id: NodeId) => selectedId !== 'root' && !related.has(id)
+  const isDimmed = (id: NodeId) => (isRoute || selectedId !== 'root') && !related.has(id)
 
   function handleActivate(id: NodeId) {
     if (id === selectedId) toggle(id)
@@ -58,6 +68,7 @@ export default function MindMap({ selectedId, onSelect }: MindMapProps) {
               key={item.node.id}
               item={item}
               selected={item.node.id === selectedId}
+              highlighted={highlighted.has(item.node.id)}
               dimmed={isDimmed(item.node.id)}
               onActivate={handleActivate}
             />

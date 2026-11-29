@@ -1,6 +1,9 @@
+import { useMemo } from 'react'
 import { X } from 'lucide-react'
 import clsx from 'clsx'
 import DetailPanel from '@/components/DetailPanel/DetailPanel'
+import GoalsMenu from '@/components/GoalsMenu/GoalsMenu'
+import GoalView from '@/components/GoalView/GoalView'
 import LessonView from '@/components/LessonView/LessonView'
 import MindMap from '@/components/MindMap/MindMap'
 import IconButton from '@/components/shared/IconButton/IconButton'
@@ -9,8 +12,10 @@ import { uiText } from '@/constants/uiText'
 import type { LinkTarget, NodeId } from '@/content/types'
 import { useDismissible } from '@/hooks/useDismissible'
 import { useUrlState } from '@/hooks/useUrlState'
-import { getLesson } from '@/lib/contentIndex'
+import { getGoal, getLesson } from '@/lib/contentIndex'
 import '@/App.css'
+
+const noHighlights: NodeId[] = []
 
 export default function App() {
   const { search, state, push, replace } = useUrlState()
@@ -19,6 +24,8 @@ export default function App() {
   const panelOpen = state.view.kind !== 'root' && !panel.dismissed
   const { view } = state
   const lesson = view.kind === 'lesson' ? getLesson(view.lesson) : undefined
+  const goal = view.kind === 'goal' ? getGoal(view.goal) : undefined
+  const highlightedIds = useMemo(() => goal?.path.map((step) => step.node) ?? noHighlights, [goal])
   const selectedId: NodeId = view.kind === 'node' ? view.node : (lesson?.operator ?? 'root')
 
   function handleSelect(id: NodeId) {
@@ -29,20 +36,30 @@ export default function App() {
     push({ lesson: lessonId })
   }
 
+  function handleOpenGoal(goalId: string) {
+    push({ goal: goalId })
+  }
+
+  function handleOpenBuild(lessonId: string, build: string) {
+    push({ lesson: lessonId, build, step: 0 })
+  }
+
   function handleFollow(target: LinkTarget) {
     if ('node' in target) handleSelect(target.node)
-    else if ('goal' in target) push({ goal: target.goal })
-    else push({ lesson: target.lesson, build: target.build, step: target.build === undefined ? undefined : 0 })
+    else if ('goal' in target) handleOpenGoal(target.goal)
+    else if (target.build !== undefined) handleOpenBuild(target.lesson, target.build)
+    else handleOpenLesson(target.lesson)
   }
 
   return (
     <div className="App">
       <header className="App-header">
         <h1 className="App-title">{uiText.appTitle}</h1>
+        <GoalsMenu onOpenGoal={handleOpenGoal} />
       </header>
       <main className="App-main">
         <section className="App-map" aria-label={uiText.mapLabel}>
-          <MindMap selectedId={selectedId} onSelect={handleSelect} />
+          <MindMap selectedId={selectedId} highlightedIds={highlightedIds} onSelect={handleSelect} />
         </section>
         <aside
           className={clsx('App-panel', panelOpen && 'App-panel--open', lesson !== undefined && 'App-panel--wide')}
@@ -51,7 +68,9 @@ export default function App() {
           <div className="App-panelClose">
             <IconButton icon={X} label={uiText.closePanel} onClick={panel.dismiss} />
           </div>
-          {lesson !== undefined && view.kind === 'lesson' ? (
+          {goal !== undefined ? (
+            <GoalView goal={goal} onOpenNode={handleSelect} onOpenBuild={handleOpenBuild} />
+          ) : lesson !== undefined && view.kind === 'lesson' ? (
             <LessonView
               lesson={lesson}
               buildId={view.build}
@@ -62,7 +81,12 @@ export default function App() {
               onFollow={handleFollow}
             />
           ) : (
-            <DetailPanel selectedId={selectedId} onSelect={handleSelect} onOpenLesson={handleOpenLesson} />
+            <DetailPanel
+              selectedId={selectedId}
+              onSelect={handleSelect}
+              onOpenLesson={handleOpenLesson}
+              onOpenGoal={handleOpenGoal}
+            />
           )}
         </aside>
       </main>

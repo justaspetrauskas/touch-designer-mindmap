@@ -101,10 +101,13 @@
   --color-focus-ring: var(--color-blue-600);
   --color-image-backdrop: var(--color-gray-900);
   --color-strong-hover: var(--color-gray-600);
+  --color-yellow-100: #fef3c7;
+  --color-highlight: var(--color-yellow-100);
   --size-focus-ring: 3px;
   --size-focus-ring-offset: 2px;
   --size-panel-width: 400px;
   --size-panel-width-wide: 560px;
+  --size-goals-menu: 320px;
   --size-setting-label: 120px;
   --size-result-image: 360px;
   --size-px: 1px;

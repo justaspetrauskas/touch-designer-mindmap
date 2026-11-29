@@ -1,0 +1,67 @@
+.GoalView {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.GoalView-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.GoalView-label,
+.GoalView-heading {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.GoalView-title {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+}
+
+.GoalView-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.GoalView-path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-left: var(--space-5);
+}
+
+.GoalView-step p {
+  font-size: var(--font-size-sm);
+}
+
+.GoalView-node {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-primary-hover);
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.GoalView-build {
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-text);
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--color-bg);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.GoalView-build:hover {
+  background: var(--color-strong-hover);
+}
