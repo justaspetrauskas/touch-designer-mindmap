@@ -28,7 +28,7 @@ expression. Each operator type appears once per goal.
 
 ## Phase 4: US3 - Generative kaleidoscope (P3)
 
-- [ ] T007 [US3] Write `src/content/goals/kaleidoscope.ts` (links: feedback trails, noise texture-2d)
+- [X] T007 [US3] Write `src/content/goals/kaleidoscope.ts` (links: feedback trails, noise texture-2d)
 
 ## Phase 5: US4 - Audio-reactive particles (P4)
 
