@@ -43,9 +43,9 @@ For every operator in a content task:
 
 ## Phase 1: Setup
 
-- [ ] T001 Install `vite-node` as a dev dependency in `package.json`
-- [ ] T002 [P] Create `specs/003-parameter-depth/selection-notes.md` with a table (Operator | Parameters | Used by lessons | Reasoning) and one empty row for each of the 37 operators other than the Noise TOP
-- [ ] T003 [P] Write `scripts/docs/extract_params.mjs`. It takes a `tdType`, reads the operator's `docsUrl` from `src/content/operators/<tdType>.ts`, fetches the page, and extracts each "Label `name` - description" entry. It writes them as plain text to the session scratchpad directory, given as the second argument, and never into the repo
+- [X] T001 Install `vite-node` as a dev dependency in `package.json`
+- [X] T002 [P] Create `specs/003-parameter-depth/selection-notes.md` with a table (Operator | Parameters | Used by lessons | Reasoning) and one empty row for each of the 37 operators other than the Noise TOP
+- [X] T003 [P] Write `scripts/docs/extract_params.mjs`. It takes a `tdType`, reads the operator's `docsUrl` from `src/content/operators/<tdType>.ts`, fetches the page, and extracts each "Label `name` - description" entry. It writes them as plain text to the session scratchpad directory, given as the second argument, and never into the repo
 
 ---
 
