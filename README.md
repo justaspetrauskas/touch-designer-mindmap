@@ -22,7 +22,7 @@ npm run typecheck
 npm run build
 ```
 
-`typecheck` is doing more work than usual here. A lesson missing a part, a link to a node that doesn't exist, or a misspelled TouchDesigner parameter name all fail it.
+`typecheck` is doing more work than usual here. A lesson missing a part, a link to a node that doesn't exist, or a misspelled TouchDesigner parameter name all fail it. `build` then runs the content checks in Node before bundling (`npm run check:content` runs them on their own): parameters must follow TouchDesigner's order and grouping, every operator needs at least one parameter, no explanation can be empty, and every setting a lesson or goal uses must link to a parameter.
 
 ## Deploy to Cloudflare Pages
 

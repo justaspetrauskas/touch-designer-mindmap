@@ -85,3 +85,13 @@ The Noise TOP keeps its 14 parameters from the pilot and gains Output Resolution
 - Order: Level TOP, Math CHOP, Grid SOP, PBR MAT and Light COMP match the order on Derivative's
   docs pages as well as the export. The build's order rule covers all operators against the
   export.
+
+## Final checks (T021–T025, 2026-12-01)
+
+- Selection notes: all 37 rows filled; every operator outside 4–8 says why (Analyze, Rename,
+  Line, Attribute Create, Null TOP, Out TOP, Merge, Null CHOP).
+- Totals: 195 new parameter nodes on 37 operators, plus 2 on the Noise TOP.
+- Links: 88 of 88 settings shown across the three Noise builds are links (65 distinct).
+- Accessibility: axe 4.14.1 reports no violations on Level TOP, PBR MAT Displace Vertices,
+  Audio Spectrum CHOP and RGB Key Green Max.
+- Bundle: 151.2 KB gzipped (target 200 KB; the estimate was 160–165 KB).

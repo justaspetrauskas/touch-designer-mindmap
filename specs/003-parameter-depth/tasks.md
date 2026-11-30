@@ -111,11 +111,11 @@ For every operator in a content task:
 
 ## Phase 6: Polish & Cross-Cutting
 
-- [ ] T021 [P] Review `selection-notes.md`: all 37 rows filled, every exception to 4–8 explained
-- [ ] T022 [P] Accessibility check: run axe (loaded temporarily from the scratchpad, as in the pilot) on an operator with its parameters expanded and its panel open. Remove the temporary file afterwards
-- [ ] T023 Run `npm run build` and check the JS bundle is ≤ 200 KB gzipped. If it's over, report the size before changing anything
-- [ ] T024 Update `README.md`'s "Run it" section: `npm run build` now runs the content checks first
-- [ ] T025 Run all 8 checks in `specs/003-parameter-depth/quickstart.md`
+- [X] T021 [P] Review `selection-notes.md`: all 37 rows filled, every exception to 4–8 explained
+- [X] T022 [P] Accessibility check: run axe (loaded temporarily from the scratchpad, as in the pilot) on an operator with its parameters expanded and its panel open. Remove the temporary file afterwards
+- [X] T023 Run `npm run build` and check the JS bundle is ≤ 200 KB gzipped. If it's over, report the size before changing anything
+- [X] T024 Update `README.md`'s "Run it" section: `npm run build` now runs the content checks first
+- [X] T025 Run all 8 checks in `specs/003-parameter-depth/quickstart.md`
 
 ---
 
