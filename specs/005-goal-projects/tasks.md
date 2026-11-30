@@ -20,7 +20,7 @@ expression. Each operator type appears once per goal.
 
 ## Phase 2: US1 - Instanced audio grid (P1) 🎯 MVP
 
-- [ ] T005 [US1] Write `src/content/goals/audioGrid.ts` (links: instancing box-field, audio bass-noise)
+- [X] T005 [US1] Write `src/content/goals/audioGrid.ts` (links: instancing box-field, audio bass-noise)
 
 ## Phase 3: US2 - Webcam feedback trails (P2)
 
