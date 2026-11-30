@@ -88,11 +88,11 @@ For every operator in a content task:
 
 **Independent Test**: quickstart checks 4–5 for these operators
 
-- [ ] T014 [P] [US2] TOP operators: `normalmapTOP`, `ssaoTOP`, `choptoTOP`, `nullTOP`, `outTOP` in `src/content/operators/`. Null and Out are expected to be exceptions with fewer than 4
-- [ ] T015 [P] [US2] CHOP operators: `mergeCHOP`, `noiseCHOP`, `soptoCHOP`, `nullCHOP` in `src/content/operators/`
-- [ ] T016 [P] [US2] Audio CHOP operators: `audiofileinCHOP`, `audiodeviceinCHOP`, `audiospectrumCHOP`, `lagCHOP` in `src/content/operators/`. These are what feature 004's audio lesson will build on, so match the fabric goal's wording
-- [ ] T017 [P] [US2] `choptoSOP` and `noisePOP` in `src/content/operators/`. Noise POP is the GPU geometry path, so check its parameters in TouchDesigner as well as the docs
-- [ ] T018 [US2] Run `npm run build`. All five rules pass
+- [X] T014 [P] [US2] TOP operators: `normalmapTOP`, `ssaoTOP`, `choptoTOP`, `nullTOP`, `outTOP` in `src/content/operators/`. Null and Out are expected to be exceptions with fewer than 4
+- [X] T015 [P] [US2] CHOP operators: `mergeCHOP`, `noiseCHOP`, `soptoCHOP`, `nullCHOP` in `src/content/operators/`
+- [X] T016 [P] [US2] Audio CHOP operators: `audiofileinCHOP`, `audiodeviceinCHOP`, `audiospectrumCHOP`, `lagCHOP` in `src/content/operators/`. These are what feature 004's audio lesson will build on, so match the fabric goal's wording
+- [X] T017 [P] [US2] `choptoSOP` and `noisePOP` in `src/content/operators/`. Noise POP is the GPU geometry path, so check its parameters in TouchDesigner as well as the docs
+- [X] T018 [US2] Run `npm run build`. All five rules pass
 
 **Checkpoint**: Every operator has parameters. All checks pass
 
