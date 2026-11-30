@@ -44,20 +44,29 @@
 }
 
 .BuildStepCard-settings {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
   font-size: var(--font-size-sm);
 }
 
 .BuildStepCard-setting {
-  display: flex;
-  gap: var(--space-3);
+  display: contents;
 }
 
-.BuildStepCard-setting dt {
-  min-width: var(--size-setting-label);
+.BuildStepCard-short {
   font-family: var(--font-family-mono);
+  color: var(--color-text-muted);
+}
+
+.BuildStepCard-link {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-primary-hover);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .BuildStepCard-setting dd {
