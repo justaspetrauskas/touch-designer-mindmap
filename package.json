@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite-node src/lib/contentChecks.ts && vite build",
     "typecheck": "tsc -b",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:content": "vite-node src/lib/contentChecks.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

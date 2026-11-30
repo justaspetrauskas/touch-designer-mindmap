@@ -4,7 +4,34 @@ One row per operator: which parameters were chosen and why (research §2). Excep
 
 ## Work queue (from T006)
 
-_Filled in by T006._
+First run of the content checks (T006, 2026-11-30): **37 operators with no parameters**, and
+**65 distinct settings with no parameter node** across 23 operators. That's the 63
+expected, plus 2 the planning missed: the line build sets the Noise TOP's Output Resolution and
+Resolution. FR-002 covers every setting, so the Noise TOP gains those 2 nodes (14 → 16).
+
+- `analyzeCHOP`: function
+- `attributecreateSOP`: compnml, comptang
+- `cameraCOMP`: tz, ty, rx
+- `compositeTOP`: operand
+- `constantTOP`: color
+- `environmentlightCOMP`: envlightmap
+- `geometryCOMP`: material, rx, rz, instancing, instanceop, instancetz
+- `gridSOP`: rows, cols
+- `levelTOP`: highr, highg, lowb, format, contrast, brightness1, stepping, stepsize
+- `lightCOMP`: dimmer, shadowtype
+- `lineSOP`: points, pa, pb
+- `mathCHOP`: fromrange1, fromrange2, torange, fromrange
+- `moviefileinTOP`: file
+- `noiseTOP`: outputresolution, resolution
+- `pbrMAT`: basecolormap, emitmap, emit, normalmap, heightmapenable, heightmap, displaceverts, displacescale
+- `rampTOP`: type
+- `renameCHOP`: renamefrom, renameto
+- `renderTOP`: resolution, camera, lights
+- `resampleCHOP`: timeslice, method, relative, start, end
+- `rgbkeyTOP`: redmax, greenmax, bluemax, invert
+- `selectCHOP`: channames
+- `toptoCHOP`: g, b, a
+- `transformTOP`: s
 
 ## Operators
 

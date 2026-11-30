@@ -51,14 +51,14 @@ For every operator in a content task:
 
 ## Phase 2: Foundational (Blocking)
 
-- [ ] T004 Create `src/lib/contentChecks.ts`. Run at module load, it collects all failures and then throws one error listing them, for these rules:
+- [X] T004 Create `src/lib/contentChecks.ts`. Run at module load, it collects all failures and then throws one error listing them, for these rules:
   1. **Group**: no parameter `tdName` may be a member of a multi-member group in `tdLabels[tdType].tuplets`.
   2. **Order**: each operator's `parameters` must follow `tdLabels[tdType].labels` key order, using a group's first member for its position.
   3. **Count**: every operator has at least 1 parameter.
   4. **Link**: every build-step setting resolves via `settingInfo(step.operator, setting.par).nodeId`, and every goal parameter step resolves to a node.
   5. **Filled**: every parameter's `visualEffect`, `oneLiner` and `whenToUse` (and `insteadOf` text) are at least 15 characters.
-- [ ] T005 Import `@/lib/contentChecks` for its side effect in `src/main.tsx`, and change the `build` script in `package.json` to `tsc -b && vite-node src/lib/contentChecks.ts && vite build`
-- [ ] T006 Run `npm run build` and confirm it fails. Record the reported dead links (expected: 63 settings on 22 operators) and the operators with no parameters (expected: 37) at the top of `selection-notes.md` as the work queue
+- [X] T005 Import `@/lib/contentChecks` for its side effect in `src/main.tsx`, and change the `build` script in `package.json` to `tsc -b && vite-node src/lib/contentChecks.ts && vite build`
+- [X] T006 Run `npm run build` and confirm it fails. Record the reported dead links (expected: 63 settings on 22 operators) and the operators with no parameters (expected: 37) at the top of `selection-notes.md` as the work queue
 
 **Checkpoint**: The build fails with the expected lists. Nothing else changed
 
