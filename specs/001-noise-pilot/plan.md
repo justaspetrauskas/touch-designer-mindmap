@@ -65,7 +65,7 @@ There are no other runtime dependencies.
 | VI. Free, Static, Small | 5 runtime dependencies, each justified in research. Free Cloudflare static hosting verified 2026-11-29 | ✅ |
 | VII. Minimal Components, Separate Constants | Components only render. Logic is in `src/hooks/`, maths in `src/lib/`, constants in `src/constants/`, visual values in `tokens.css` | ✅ |
 | Product Constraints: stack and icons | React + Vite + TS, SVG views, raw WebGL, Lucide only, `frontend-component-style` folders | ✅ |
-| Product Constraints: hosting | Research §11 recommends Workers Static Assets, while the constitution names Pages. Deployment is outside this feature. Decide at deploy time (PATCH amendment, or keep Pages) | ⚠️ Noted, not a violation |
+| Product Constraints: hosting | Cloudflare Pages, as the constitution says (decided 2026-11-30, research §11). Setup steps in the README | ✅ |
 | Workflow: Context7 | IDs recorded in research.md | ✅ |
 | Workflow: No tests | No test tasks. Gates are typecheck and build | ✅ |
 

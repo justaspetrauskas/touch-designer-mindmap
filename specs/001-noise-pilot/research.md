@@ -133,17 +133,21 @@ constitution requires. Package versions are from `npm view` on 2026-11-29.
 
 ## 11. Hosting
 
-- **Decision**: Cloudflare, with the Workers Static Assets free plan serving `dist/`. There is
-  no Worker script, just `assets.directory: ./dist`.
+- **Decision (2026-11-30)**: Cloudflare Pages free plan, connected to the GitHub repo, with the
+  React (Vite) preset (`npm run build` → `dist`). This keeps to the constitution. Setup steps
+  are in the repo README.
 - **Verified 2026-11-29** (Cloudflare docs):
   - Static asset requests are free and unlimited on all plans.
   - 20,000 files per version on Free, and 25 MiB per file.
   - Pages Free has the same file limits plus 500 builds a month.
   - Cloudflare's Workers best-practices page recommends Workers Static Assets over Pages for
     new projects ("Pages continues to work").
-- **Constitution note**: Product Constraints name Cloudflare Pages. Both are free with the same
-  limits. Moving to Workers Static Assets needs a PATCH amendment, or Pages can be kept. The
-  choice isn't needed until deployment, which is outside this feature.
+- **Why Pages anyway**: the site is purely static, so Workers' extra flexibility buys nothing;
+  Pages gives automatic preview URLs per branch with no setup, and it needs no constitution
+  amendment. The site has no Cloudflare-specific code, so moving to Workers Static Assets later
+  is one config file.
+- **Node version**: the Pages build image defaults to an older Node 22, below Vite 8's 22.12
+  minimum, so the repo pins Node in `.node-version` (24.10.0, the version used to build and test).
 
 ## 12. Styling
 
