@@ -65,3 +65,24 @@
 .GoalView-build:hover {
   background: var(--color-strong-hover);
 }
+
+.GoalView-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.GoalView-image {
+  align-self: flex-start;
+  max-height: var(--size-result-image);
+  width: auto;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  background: var(--color-image-backdrop);
+}
+
+.GoalView-caption {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

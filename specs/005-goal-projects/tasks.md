@@ -13,10 +13,10 @@ expression. Each operator type appears once per goal.
 
 ## Phase 1: Foundation
 
-- [ ] T001 Add `result?` and `resultImage?` to `Goal` in `src/content/types.ts`. In `src/components/GoalView/GoalView.tsx`, show the image and result text under the network when present, and hide the builds section when `builds` is empty. Add any copy to `src/constants/uiText.ts`
-- [ ] T002 Add `videodeviceinTOP`, `edgeTOP`, `mirrorTOP`, `pointgeneratorPOP` and `pointspriteMAT` to `scripts/td/export_params.py`, export in TouchDesigner, and run `node scripts/td/export_labels.mjs`
-- [ ] T003 Write the five operator files with key parameters (003 rules) in `src/content/operators/`, and record them in `specs/005-goal-projects/selection-notes.md`
-- [ ] T004 Run `npm run build` (passes: goals are added one at a time)
+- [X] T001 Add `result?` and `resultImage?` to `Goal` in `src/content/types.ts`. In `src/components/GoalView/GoalView.tsx`, show the image and result text under the network when present, and hide the builds section when `builds` is empty. Add any copy to `src/constants/uiText.ts`
+- [X] T002 Add `videodeviceinTOP`, `edgeTOP`, `mirrorTOP`, `pointgeneratorPOP` and `pointspriteMAT` to `scripts/td/export_params.py`, export in TouchDesigner, and run `node scripts/td/export_labels.mjs`
+- [X] T003 Write the five operator files with key parameters (003 rules) in `src/content/operators/`, and record them in `specs/005-goal-projects/selection-notes.md`
+- [X] T004 Run `npm run build` (passes: goals are added one at a time)
 
 ## Phase 2: US1 - Instanced audio grid (P1) 🎯 MVP
 

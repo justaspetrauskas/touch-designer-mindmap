@@ -134,4 +134,6 @@ export type Goal = {
   summary: string
   path: [GoalStep, ...GoalStep[]]
   builds: { lesson: string; build: string }[]
+  result?: string
+  resultImage?: string
 }
