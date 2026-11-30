@@ -219,7 +219,7 @@ const noise: Lesson = {
           operator: 'op:moviefileinTOP',
           name: 'hdri',
           inputs: [],
-          why: 'An HDRI image of a real environment, used for reflections.',
+          why: 'An HDRI, a 360° photo that stores real-world light, used for reflections.',
           settings: [{ par: 'file', value: 'any .hdr or .exr environment image' }],
         },
         {

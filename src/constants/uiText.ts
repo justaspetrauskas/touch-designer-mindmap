@@ -55,6 +55,7 @@ export const uiText = {
   playgroundOpen: 'Try it in the playground',
   playgroundFallback: 'The live preview needs WebGL2, which this browser doesn’t offer. Here is the Noise TOP at its default settings instead.',
   playgroundFallbackAlt: 'Greyscale noise pattern from TouchDesigner’s Noise TOP at default settings',
+  skipToDetails: 'Skip to details',
   panelLabel: 'Details',
   closePanel: 'Close details',
   dismissNotice: 'Dismiss notice',

@@ -179,7 +179,7 @@ const noiseTOP: Operator<'noiseTOP'> = {
         'Slides through the noise. Animating Z makes the pattern evolve in place, while X and Y make it drift sideways.',
       oneLiner: 'Moves the slice of noise space the image is taken from.',
       whenToUse:
-        'Use it to animate noise smoothly: put an expression like absTime.seconds/15 in Translate Z.',
+        'Use it to animate noise smoothly: put an expression (a small formula TouchDesigner re-evaluates every frame) like absTime.seconds/15 in Translate Z.',
       insteadOf: {
         alternative: 'animating Seed',
         consequence: 'makes the pattern jump to a different one every frame instead of flowing.',

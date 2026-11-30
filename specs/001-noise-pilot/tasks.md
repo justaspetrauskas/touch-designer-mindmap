@@ -306,14 +306,14 @@ description: "Task list for the Noise pilot"
 
 **Purpose**: Accuracy, accessibility, mobile and performance across all stories
 
-- [ ] T065 Capture TouchDesigner's family colours (OP Create dialog or node tiles in a TouchDesigner 2025 network) and set `--color-family-*` in `src/styles/tokens.css`. Adjust lightness only as far as needed for WCAG AA against label text
-- [ ] T066 [P] Content review across `src/content/`: every explainer field filled (SC-004), jargon defined on first use, original wording only, and every operator `docsUrl` opens the right page
-- [ ] T067 [P] Keyboard pass: every node, toggle, breadcrumb item, step control, tab, slider and close button is reachable and operable by keyboard with a visible `--color-focus-ring`. Fix in the owning component's `.css`/`.tsx`
-- [ ] T068 [P] Mobile pass below the `md` breakpoint: the panel overlay opens and closes, and map tap, drag and pinch work. Fix in `src/App.css` and `src/components/MindMap/MindMap.css`
-- [ ] T069 [P] Reduced-motion pass with the OS setting on: no animated pan, zoom, focus or playground animation
-- [ ] T070 Rerun `scripts/td/export_params.py` against TouchDesigner and run `npm run typecheck` to confirm every name still matches (SC-002)
-- [ ] T071 Run `npm run build` and check the JS bundle is ≤ 150 KB gzip in the build output. If it's over, find the cause with the Vite build report before changing anything
-- [ ] T072 Run all 15 manual checks in `specs/001-noise-pilot/quickstart.md`, including an axe or Lighthouse accessibility pass and a Fast 4G load ≤ 3 s, and fix any failures
+- [X] T065 Capture TouchDesigner's family colours (OP Create dialog or node tiles in a TouchDesigner 2025 network) and set `--color-family-*` in `src/styles/tokens.css`. Adjust lightness only as far as needed for WCAG AA against label text
+- [X] T066 [P] Content review across `src/content/`: every explainer field filled (SC-004), jargon defined on first use, original wording only, and every operator `docsUrl` opens the right page
+- [X] T067 [P] Keyboard pass: every node, toggle, breadcrumb item, step control, tab, slider and close button is reachable and operable by keyboard with a visible `--color-focus-ring`. Fix in the owning component's `.css`/`.tsx`
+- [X] T068 [P] Mobile pass below the `md` breakpoint: the panel overlay opens and closes, and map tap, drag and pinch work. Fix in `src/App.css` and `src/components/MindMap/MindMap.css`
+- [X] T069 [P] Reduced-motion pass with the OS setting on: no animated pan, zoom, focus or playground animation
+- [X] T070 Rerun `scripts/td/export_params.py` against TouchDesigner and run `npm run typecheck` to confirm every name still matches (SC-002)
+- [X] T071 Run `npm run build` and check the JS bundle is ≤ 150 KB gzip in the build output. If it's over, find the cause with the Vite build report before changing anything
+- [X] T072 Run all 15 manual checks in `specs/001-noise-pilot/quickstart.md`, including an axe or Lighthouse accessibility pass and a Fast 4G load ≤ 3 s, and fix any failures
 
 ---
 

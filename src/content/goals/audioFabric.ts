@@ -16,7 +16,7 @@ const audioFabric: Goal = {
     },
     {
       node: 'op:analyzeCHOP',
-      why: 'Reduce each frequency range to a single level, for example the RMS power of the bass.',
+      why: 'Reduce each frequency range to a single level, for example the RMS power (steady loudness) of the bass.',
     },
     {
       node: 'op:lagCHOP',

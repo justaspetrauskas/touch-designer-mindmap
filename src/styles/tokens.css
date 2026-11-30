@@ -6,6 +6,7 @@
   --color-gray-50: #f9fafb;
   --color-gray-100: #f3f4f6;
   --color-gray-300: #d1d5db;
+  --color-gray-500: #6b7280;
   --color-gray-600: #4b5563;
   --color-gray-900: #111827;
   --color-white: #ffffff;
@@ -15,6 +16,7 @@
   --color-surface: var(--color-white);
   --color-text: var(--color-gray-900);
   --color-text-muted: var(--color-gray-600);
+  --color-text-dimmed: var(--color-gray-500);
   --color-border: var(--color-gray-300);
   --color-primary: var(--color-blue-500);
   --color-primary-hover: var(--color-blue-600);
@@ -70,13 +72,13 @@
   --breakpoint-xl: 1280px;
 
   --color-gray-200: #e5e7eb;
-  --color-purple-500: #8a6fc2;
-  --color-green-600: #3f9a52;
-  --color-blue-700: #3d6fb6;
-  --color-teal-600: #2c9a96;
-  --color-pink-500: #c45a9a;
-  --color-yellow-500: #c9a227;
-  --color-gray-500: #7b8190;
+  --color-td-top: #695c93;
+  --color-td-chop: #628c46;
+  --color-td-sop: #4a80b3;
+  --color-td-pop: #504ebf;
+  --color-td-dat: #935c80;
+  --color-td-mat: #9f9447;
+  --color-td-comp: #303030;
 
   --color-grid-line: var(--color-gray-200);
   --size-grid: 48px;
@@ -90,13 +92,13 @@
   --size-map-dash: 6 4;
   --opacity-map-dimmed: 0.3;
 
-  --color-family-top: var(--color-purple-500);
-  --color-family-chop: var(--color-green-600);
-  --color-family-sop: var(--color-blue-700);
-  --color-family-pop: var(--color-teal-600);
-  --color-family-dat: var(--color-pink-500);
-  --color-family-mat: var(--color-yellow-500);
-  --color-family-comp: var(--color-gray-500);
+  --color-family-top: var(--color-td-top);
+  --color-family-chop: var(--color-td-chop);
+  --color-family-sop: var(--color-td-sop);
+  --color-family-pop: var(--color-td-pop);
+  --color-family-dat: var(--color-td-dat);
+  --color-family-mat: var(--color-td-mat);
+  --color-family-comp: var(--color-td-comp);
 
   --color-focus-ring: var(--color-blue-600);
   --color-image-backdrop: var(--color-gray-900);

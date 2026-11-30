@@ -1,6 +1,10 @@
 .MindMapNode {
   cursor: pointer;
   outline: none;
+}
+
+.MindMapNode-line,
+.MindMapNode-dot {
   transition: opacity var(--duration-base) var(--easing-standard);
 }
 
@@ -90,8 +94,13 @@
   stroke-width: var(--size-map-line-selected);
 }
 
-.MindMapNode--dimmed {
+.MindMapNode--dimmed .MindMapNode-line,
+.MindMapNode--dimmed .MindMapNode-dot {
   opacity: var(--opacity-map-dimmed);
+}
+
+.MindMapNode--dimmed .MindMapNode-label {
+  fill: var(--color-text-dimmed);
 }
 
 .MindMapNode--highlighted .MindMapNode-label {

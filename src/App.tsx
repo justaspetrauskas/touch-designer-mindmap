@@ -63,6 +63,9 @@ export default function App() {
 
   return (
     <div className="App">
+      <a className="App-skip" href="#details">
+        {uiText.skipToDetails}
+      </a>
       <header className="App-header">
         <h1 className="App-title">{uiText.appTitle}</h1>
         <GoalsMenu onOpenGoal={handleOpenGoal} />
@@ -73,6 +76,8 @@ export default function App() {
         </section>
         <aside
           className={clsx('App-panel', panelOpen && 'App-panel--open', lesson !== undefined && 'App-panel--wide')}
+          id="details"
+          tabIndex={-1}
           aria-label={uiText.panelLabel}
         >
           <div className="App-panelClose">
