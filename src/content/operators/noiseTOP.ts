@@ -185,6 +185,28 @@ const noiseTOP: Operator<'noiseTOP'> = {
         consequence: 'makes the pattern jump to a different one every frame instead of flowing.',
       },
     },
+    {
+      tdName: 'outputresolution',
+      label: 'Output Resolution',
+      visualEffect: 'No change to the pattern itself, but the image can come out at a different size than you expect.',
+      oneLiner: 'Chooses where the image size comes from: the input, a preset, or a custom size.',
+      whenToUse: 'Set it to Custom Resolution whenever the size matters, like the 1000 × 1 noise in the line build.',
+      insteadOf: {
+        alternative: 'leaving the default',
+        consequence: 'gives a fixed default size, which for data means the wrong number of samples.',
+      },
+    },
+    {
+      tdName: 'resolution',
+      label: 'Resolution',
+      visualEffect: 'Changes the image size in pixels. The noise features keep their size relative to the image.',
+      oneLiner: 'The width and height in pixels, used when Output Resolution is Custom Resolution.',
+      whenToUse: 'Use 1000 × 1 to turn noise into exactly 1,000 numbers, as the line build does. It has no effect unless Output Resolution is Custom Resolution.',
+      insteadOf: {
+        alternative: 'Period',
+        consequence: 'changes how big the noise features are, not how many pixels there are.',
+      },
+    },
   ],
 }
 

@@ -227,3 +227,11 @@ export function getOperator(id: OperatorNodeId): AnyOperator {
   if (node.kind !== 'operator') throw new Error(`"${id}" is not an operator`)
   return node.operator
 }
+
+export function listOperators(): AnyOperator[] {
+  return operators
+}
+
+export function listLessons(): Lesson[] {
+  return lessons
+}
