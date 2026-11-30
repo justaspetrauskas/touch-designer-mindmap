@@ -56,7 +56,7 @@ The build's `result` says the real thing moves, where it does.
 
 ## Phase 4: User Story 3 - Instancing (P3)
 
-- [ ] T013 [US3] Write `src/content/lessons/instancing.ts` (key operator `op:geometryCOMP`, build `box-field`, swaps including "instancing vs Copy SOP" and "one OP for everything vs a separate Scale OP")
+- [X] T013 [US3] Write `src/content/lessons/instancing.ts` (key operator `op:geometryCOMP`, build `box-field`, swaps including "instancing vs Copy SOP" and "one OP for everything vs a separate Scale OP")
 
 ## Phase 5: User Story 4 - 3D scene basics (P4)
 
