@@ -24,6 +24,7 @@ export const mapZoom = {
   animatingClass: 'MindMap-viewport--animating',
   fitPadding: 96,
   fitMaxScale: 1,
+  revealMargin: 24,
 } as const
 
 export const mapKeys = {

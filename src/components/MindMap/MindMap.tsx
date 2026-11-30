@@ -8,6 +8,7 @@ import type { NodeId } from '@/content/types'
 import { useExpandedNodes } from '@/hooks/useExpandedNodes'
 import { useMapZoom } from '@/hooks/useMapZoom'
 import { layoutBounds, layoutMap, relatedIds, routeIds } from '@/lib/mapLayout'
+import { nodeBox } from '@/lib/mapReveal'
 import { measureLabel } from '@/lib/measureLabel'
 import '@/components/MindMap/MindMap.css'
 
@@ -28,14 +29,14 @@ export default function MindMap({ selectedId, highlightedIds, onSelect }: MindMa
     [isRoute, highlightedIds, selectedId],
   )
   const highlighted = useMemo(() => new Set(highlightedIds), [highlightedIds])
-  const { svgRef, viewportRef, reset, focus, fit, handleKeyDown } = useMapZoom()
+  const { svgRef, viewportRef, reset, reveal, fit, handleKeyDown } = useMapZoom()
 
   const revealNodes = useEffectEvent(() => {
     const bounds = isRoute ? layoutBounds(layout, highlightedIds) : undefined
     const item = layout.byId.get(selectedId)
     if (bounds !== undefined) fit(bounds)
     else if (selectedId === 'root' || item === undefined) reset()
-    else focus(item.x, item.y)
+    else reveal(nodeBox(item))
   })
 
   useEffect(() => {

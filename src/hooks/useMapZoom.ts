@@ -3,6 +3,7 @@ import { select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior, type ZoomTransform } from 'd3-zoom'
 import { mapKeys, mapZoom } from '@/constants/map'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { isBoxInView, type Box } from '@/lib/mapReveal'
 
 const panByKey: Record<string, [number, number]> = {
   ArrowLeft: [1, 0],
@@ -20,6 +21,7 @@ export function useMapZoom() {
   const viewportRef = useRef<SVGGElement>(null)
   const behaviorRef = useRef<ZoomBehavior<SVGSVGElement, unknown>>(null)
   const timerRef = useRef<number>(undefined)
+  const hasMovedRef = useRef(false)
   const reducedMotion = useReducedMotion()
 
   useEffect(() => {
@@ -35,6 +37,7 @@ export function useMapZoom() {
     selection.call(behavior).on('dblclick.zoom', null)
     selection.call(behavior.transform, homeTransform(svg))
     behaviorRef.current = behavior
+    hasMovedRef.current = false
     return () => {
       selection.on('.zoom', null)
       window.clearTimeout(timerRef.current)
@@ -47,9 +50,11 @@ export function useMapZoom() {
     const behavior = behaviorRef.current
     if (svg === null || viewport === null || behavior === null) return
     window.clearTimeout(timerRef.current)
-    viewport.classList.toggle(mapZoom.animatingClass, !reducedMotion)
+    const animate = hasMovedRef.current && !reducedMotion
+    hasMovedRef.current = true
+    viewport.classList.toggle(mapZoom.animatingClass, animate)
     select(svg).call(behavior.transform, transform)
-    if (!reducedMotion) {
+    if (animate) {
       timerRef.current = window.setTimeout(
         () => viewport.classList.remove(mapZoom.animatingClass),
         mapZoom.animationMs,
@@ -68,6 +73,13 @@ export function useMapZoom() {
     const tx = svg.clientWidth * mapZoom.focusXRatio - x * k
     const ty = svg.clientHeight / 2 - y * k
     apply(zoomIdentity.translate(tx, ty).scale(k))
+  }
+
+  function reveal(box: Box) {
+    const svg = svgRef.current
+    if (svg === null) return
+    if (isBoxInView(box, zoomTransform(svg), svg.clientWidth, svg.clientHeight, mapZoom.revealMargin)) return
+    focus(box.minX, (box.minY + box.maxY) / 2)
   }
 
   function fit(bounds: { minX: number; maxX: number; minY: number; maxY: number }) {
@@ -103,5 +115,5 @@ export function useMapZoom() {
     event.preventDefault()
   }
 
-  return { svgRef, viewportRef, reset, focus, fit, handleKeyDown }
+  return { svgRef, viewportRef, reset, reveal, fit, handleKeyDown }
 }

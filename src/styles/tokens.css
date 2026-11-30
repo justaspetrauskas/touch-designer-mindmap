@@ -90,6 +90,9 @@
   --size-map-line: 2px;
   --size-map-line-selected: 3px;
   --size-map-dash: 6 4;
+  --size-map-selected-outline: 2px;
+  --mix-map-selected: 20%;
+  --size-network-reference-dash: 4 3;
   --opacity-map-dimmed: 0.3;
 
   --color-family-top: var(--color-td-top);
