@@ -52,7 +52,7 @@ The build's `result` says the real thing moves, where it does.
 
 ## Phase 3: User Story 2 - Feedback loops (P2)
 
-- [ ] T012 [US2] Write `src/content/lessons/feedbackLoops.ts` (key operator `op:feedbackTOP`, build `trails`, swaps including "fade below 1 vs 1 or above (blows out to white)" and "Target TOP vs wiring a loop")
+- [X] T012 [US2] Write `src/content/lessons/feedbackLoops.ts` (key operator `op:feedbackTOP`, build `trails`, swaps including "fade below 1 vs 1 or above (blows out to white)" and "Target TOP vs wiring a loop")
 
 ## Phase 4: User Story 3 - Instancing (P3)
 
