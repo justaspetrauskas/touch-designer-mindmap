@@ -70,13 +70,13 @@ For every operator in a content task:
 
 **Independent Test**: quickstart checks 2–3. Every setting in the three Noise builds and the fabric goal links to a fully explained parameter
 
-- [ ] T007 [US1] Re-export TouchDesigner names if the export is older than TouchDesigner's current build (`scripts/td/export_params.py`, then `node scripts/td/export_labels.mjs`), so `tdLabels.ts` order is current
-- [ ] T008 [P] [US1] TOP operators: `levelTOP`, `constantTOP`, `compositeTOP`, `transformTOP`, `moviefileinTOP`, `renderTOP`, `rgbkeyTOP`, `rampTOP` in `src/content/operators/`. Level TOP is expected to need exactly its 8 lesson settings
-- [ ] T009 [P] [US1] CHOP operators: `selectCHOP`, `analyzeCHOP`, `mathCHOP`, `resampleCHOP`, `renameCHOP`, `toptoCHOP` in `src/content/operators/`. Resample's Method, Unit Values, Start/End and Time Slice need checking in TouchDesigner, as the pilot found the docs alone misleading
-- [ ] T010 [P] [US1] SOP operators: `gridSOP`, `attributecreateSOP`, `lineSOP` in `src/content/operators/`. Attribute Create has only 3 parameters, so record that exception
-- [ ] T011 [P] [US1] MAT and COMP operators: `pbrMAT`, `geometryCOMP`, `environmentlightCOMP`, `lightCOMP`, `cameraCOMP` in `src/content/operators/`. PBR MAT is expected to need its 8 lesson settings. Geometry COMP's lesson settings `rx`/`rz` resolve to its Rotate group
-- [ ] T012 [US1] Run `npm run build`. The link rule must pass (0 dead links), and the count rule lists only the 15 US2 operators
-- [ ] T013 [US1] Browser check, quickstart 2–3: step through all three builds and the fabric goal, and follow `geo1`'s `rx` to the Rotate node
+- [X] T007 [US1] Re-export TouchDesigner names if the export is older than TouchDesigner's current build (`scripts/td/export_params.py`, then `node scripts/td/export_labels.mjs`), so `tdLabels.ts` order is current
+- [X] T008 [P] [US1] TOP operators: `levelTOP`, `constantTOP`, `compositeTOP`, `transformTOP`, `moviefileinTOP`, `renderTOP`, `rgbkeyTOP`, `rampTOP` in `src/content/operators/`. Level TOP is expected to need exactly its 8 lesson settings
+- [X] T009 [P] [US1] CHOP operators: `selectCHOP`, `analyzeCHOP`, `mathCHOP`, `resampleCHOP`, `renameCHOP`, `toptoCHOP` in `src/content/operators/`. Resample's Method, Unit Values, Start/End and Time Slice need checking in TouchDesigner, as the pilot found the docs alone misleading
+- [X] T010 [P] [US1] SOP operators: `gridSOP`, `attributecreateSOP`, `lineSOP` in `src/content/operators/`. Attribute Create has only 3 parameters, so record that exception
+- [X] T011 [P] [US1] MAT and COMP operators: `pbrMAT`, `geometryCOMP`, `environmentlightCOMP`, `lightCOMP`, `cameraCOMP` in `src/content/operators/`. PBR MAT is expected to need its 8 lesson settings. Geometry COMP's lesson settings `rx`/`rz` resolve to its Rotate group
+- [X] T012 [US1] Run `npm run build`. The link rule must pass (0 dead links), and the count rule lists only the 15 US2 operators
+- [X] T013 [US1] Browser check, quickstart 2–3: step through all three builds and the fabric goal, and follow `geo1`'s `rx` to the Rotate node
 
 **Checkpoint**: All 63 settings link (SC-001)
 
