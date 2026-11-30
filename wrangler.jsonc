@@ -1,0 +1,8 @@
+{
+  "name": "touch-designer-mindmap",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./dist"
+  },
+  "previews": {}
+}
