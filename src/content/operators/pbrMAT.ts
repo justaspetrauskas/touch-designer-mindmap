@@ -13,6 +13,39 @@ const pbrMAT: Operator<'pbrMAT'> = {
   },
   parameters: [
     {
+      tdName: 'basecolor',
+      label: 'Base Color',
+      visualEffect: 'The surface\'s own colour where light hits it.',
+      oneLiner: 'The main colour of the material, as red, green and blue.',
+      whenToUse: 'Set it for a plain coloured object, like the orange-red box in the 3D basics build. A Base Color Map multiplies with it.',
+      insteadOf: {
+        alternative: 'a Base Color Map',
+        consequence: 'paints the surface with an image instead of one colour.',
+      },
+    },
+    {
+      tdName: 'metallic',
+      label: 'Metallic',
+      visualEffect: 'At 1 the surface acts like metal: it shows mostly reflections, so with nothing to reflect it looks black. At 0 it shows its own colour.',
+      oneLiner: 'How metal-like the surface is, from 0 (not metal) to 1 (metal). It defaults to 1.',
+      whenToUse: 'Set it to 0 for painted, plastic or matte things. Keep it high only when there\'s an environment to reflect, such as an Environment Light with an HDRI.',
+      insteadOf: {
+        alternative: 'leaving the default of 1 with only a point light',
+        consequence: 'renders the object almost black. That\'s exactly what happened when the 3D basics build was first tested.',
+      },
+    },
+    {
+      tdName: 'roughness',
+      label: 'Roughness',
+      visualEffect: 'Low values give a sharp, glossy highlight. High values spread it into a soft, matte sheen.',
+      oneLiner: 'How rough the surface is, which decides how blurry its reflections and highlights are.',
+      whenToUse: 'Lower it for shiny plastic or wet surfaces, raise it for clay, fabric or concrete.',
+      insteadOf: {
+        alternative: 'a Roughness Map',
+        consequence: 'varies the roughness across the surface from an image, like scuffs on a polished floor.',
+      },
+    },
+    {
       tdName: 'emit',
       label: 'Emit',
       visualEffect: 'Makes the surface glow with this colour, even in darkness. White lets an Emit Map show at full strength.',

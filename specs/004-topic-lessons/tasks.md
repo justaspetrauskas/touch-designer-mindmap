@@ -60,9 +60,9 @@ The build's `result` says the real thing moves, where it does.
 
 ## Phase 5: User Story 4 - 3D scene basics (P4)
 
-- [ ] T014 [US4] Add Base Color (`basecolor`), Metallic and Roughness to `src/content/operators/pbrMAT.ts` in TouchDesigner's order, and note it in `selection-notes.md`
-- [ ] T015 [US4] Write `src/content/lessons/sceneBasics.ts` (key operator `op:renderTOP`, build `lit-box`, swaps including "Metallic 1 (default, renders black) vs 0" and "no light vs a light aimed with Look At")
-- [ ] T016 [US4] Run `npm run build`. All content checks pass
+- [X] T014 [US4] Add Base Color (`basecolor`), Metallic and Roughness to `src/content/operators/pbrMAT.ts` in TouchDesigner's order, and note it in `selection-notes.md`
+- [X] T015 [US4] Write `src/content/lessons/sceneBasics.ts` (key operator `op:renderTOP`, build `lit-box`, swaps including "Metallic 1 (default, renders black) vs 0" and "no light vs a light aimed with Look At")
+- [X] T016 [US4] Run `npm run build`. All content checks pass
 
 ---
 
