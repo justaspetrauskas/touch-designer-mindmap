@@ -29,7 +29,6 @@ export default function MindMapNode({ item, selected, highlighted, dimmed, onAct
       className={clsx(
         'MindMapNode',
         isRoot && 'MindMapNode--root',
-        node.kind === 'soon' && 'MindMapNode--soon',
         family !== undefined && `MindMapNode--${family}`,
         selected && 'MindMapNode--selected',
         highlighted && 'MindMapNode--highlighted',

@@ -3,7 +3,6 @@ import { uiText } from '@/constants/uiText'
 import type { PlaygroundControlId } from '@/constants/playground'
 import type { MapNode } from '@/lib/contentIndex'
 import { controlForPar } from '@/lib/playground'
-import '@/components/DetailPanel/DetailPanelBody.css'
 
 type DetailPanelBodyProps = {
   node: MapNode
@@ -30,16 +29,7 @@ export default function DetailPanelBody({ node, onOpenPlayground }: DetailPanelB
     }
     case 'concept':
       return <DetailPanelExplainer explainer={node.concept} />
-    case 'soon':
-      return (
-        <section className="DetailPanelBody-soon">
-          <h3 className="DetailPanelBody-soonHeading">{uiText.willCover}</h3>
-          <ul>
-            {node.topic.willCover.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-      )
+    case 'topic':
+      return null
   }
 }

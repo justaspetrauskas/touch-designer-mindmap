@@ -14,7 +14,7 @@ import { uiText } from '@/constants/uiText'
 import type { LinkTarget, NodeId } from '@/content/types'
 import { useDismissible } from '@/hooks/useDismissible'
 import { useUrlState } from '@/hooks/useUrlState'
-import { getGoal, getLesson } from '@/lib/contentIndex'
+import { getGoal, getLesson, getTopicLesson } from '@/lib/contentIndex'
 import { selectedNodeFor } from '@/lib/selection'
 import '@/App.css'
 
@@ -26,7 +26,7 @@ export default function App() {
   const panel = useDismissible(search)
   const panelOpen = (state.view.kind !== 'root' || state.play !== null) && !panel.dismissed
   const { view } = state
-  const lesson = view.kind === 'lesson' ? getLesson(view.lesson) : undefined
+  const lesson = view.kind === 'lesson' ? getLesson(view.lesson) : view.kind === 'node' ? getTopicLesson(view.node) : undefined
   const goal = view.kind === 'goal' ? getGoal(view.goal) : undefined
   const highlightedIds = useMemo(() => goal?.path.map((step) => step.node) ?? noHighlights, [goal])
   const selectedId = selectedNodeFor(view)
@@ -93,11 +93,11 @@ export default function App() {
           )}
           {goal !== undefined ? (
             <GoalView goal={goal} onOpenNode={handleSelect} onOpenBuild={handleOpenBuild} />
-          ) : lesson !== undefined && view.kind === 'lesson' ? (
+          ) : lesson !== undefined ? (
             <LessonView
               lesson={lesson}
-              buildId={view.build}
-              step={view.step}
+              buildId={view.kind === 'lesson' ? view.build : undefined}
+              step={view.kind === 'lesson' ? view.step : 0}
               onSelectBuild={(build) => push({ lesson: lesson.id, build, step: 0 })}
               onStep={(build, step) => replace({ lesson: lesson.id, build, step })}
               onOpenNode={handleSelect}

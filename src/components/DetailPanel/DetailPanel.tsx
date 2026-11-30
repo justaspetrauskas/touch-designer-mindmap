@@ -26,8 +26,8 @@ function subtitle(node: MapNode): string | undefined {
       return uiText.parameterSubtitle(node.operator.label)
     case 'concept':
       return uiText.conceptSubtitle
-    case 'soon':
-      return uiText.comingSoon
+    case 'topic':
+      return uiText.topicSubtitle
     default:
       return undefined
   }

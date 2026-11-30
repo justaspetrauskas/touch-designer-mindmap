@@ -10,7 +10,7 @@ export type ParameterNodeId = {
 
 export type ConceptNodeId = `concept:${string}`
 
-export type ComingSoonNodeId = `soon:${string}`
+export type TopicNodeId = `topic:${string}`
 
 export type NodeId =
   | 'root'
@@ -18,7 +18,7 @@ export type NodeId =
   | OperatorNodeId
   | ParameterNodeId
   | ConceptNodeId
-  | ComingSoonNodeId
+  | TopicNodeId
 
 export type InsteadOf = { alternative: string; consequence: string } | { none: string }
 
@@ -60,10 +60,10 @@ export type Concept = Explainer & {
   parent: NodeId
 }
 
-export type ComingSoonTopic = {
-  id: ComingSoonNodeId
+export type Topic = {
+  id: TopicNodeId
   label: string
-  willCover: [string, string, ...string[]]
+  lesson: string
 }
 
 export type LinkTarget =
@@ -108,7 +108,7 @@ export type Lesson = {
   title: string
   operator: OperatorNodeId
   concept: [string] | [string, string] | [string, string, string] | [string, string, string, string]
-  builds: [Build, Build, ...Build[]]
+  builds: [Build, ...Build[]]
   swaps: [SwapCard, ...SwapCard[]]
   further: Link[]
 }

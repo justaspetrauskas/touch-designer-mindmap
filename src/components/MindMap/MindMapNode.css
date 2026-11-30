@@ -73,15 +73,6 @@
   --map-node-family: var(--color-family-comp);
 }
 
-.MindMapNode--soon .MindMapNode-line {
-  stroke-dasharray: var(--size-map-dash);
-}
-
-.MindMapNode--soon .MindMapNode-label {
-  fill: var(--color-text-muted);
-  font-style: italic;
-}
-
 .MindMapNode--selected .MindMapNode-label {
   font-weight: var(--font-weight-bold);
 }

@@ -2037,6 +2037,162 @@ export const environmentlightCOMP = {
   },
 } as const
 
+export const feedbackTOP = {
+  family: "top",
+  pars: {
+    "top": { label: "Target TOP", page: "Feedback", style: "TOP", default: "" },
+    "reset": { label: "Reset", page: "Feedback", style: "Toggle", default: false },
+    "resetpulse": { label: "Reset Pulse", page: "Feedback", style: "Pulse", default: false },
+    "outputresolution": { label: "Output Resolution", page: "Common", style: "Menu", default: "useinput", menuNames: ["useinput", "eighth", "quarter", "half", "2x", "4x", "8x", "fit", "limit", "custom", "parpanel"] },
+    "resolutionw": { label: "Resolution", page: "Common", style: "Int", default: 256, normMin: 1.0, normMax: 2048.0 },
+    "resolutionh": { label: "Resolution", page: "Common", style: "Int", default: 256, normMin: 1.0, normMax: 2048.0 },
+    "resmult": { label: "Use Global Res Multiplier", page: "Common", style: "Toggle", default: true },
+    "outputaspect": { label: "Output Aspect", page: "Common", style: "Menu", default: "useinput", menuNames: ["useinput", "resolution", "custom"] },
+    "aspect1": { label: "Aspect", page: "Common", style: "Float", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "aspect2": { label: "Aspect", page: "Common", style: "Float", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "inputfiltertype": { label: "Input Smoothness", page: "Common", style: "Menu", default: "linear", menuNames: ["nearest", "linear", "mipmap"] },
+    "fillmode": { label: "Fill Viewer", page: "Common", style: "Menu", default: "best", menuNames: ["useinput", "fill", "width", "height", "best", "outside", "nativeres"] },
+    "filtertype": { label: "Viewer Smoothness", page: "Common", style: "Menu", default: "linear", menuNames: ["useinput", "nearest", "linear", "mipmap"] },
+    "npasses": { label: "Passes", page: "Common", style: "Int", default: 1, normMin: 0.0, normMax: 10.0 },
+    "chanmask": { label: "Channel Mask", page: "Common", style: "Menu", default: "15", menuNames: [] },
+    "format": { label: "Pixel Format", page: "Common", style: "Menu", default: "useinput", menuNames: ["useinput", "rgba8fixed", "rgba16float", "rgba32float", "rgb10a2fixed", "rgba16fixed", "rgba11float", "mono8fixed", "mono16fixed", "mono16float", "mono32float", "rg8fixed", "rg16fixed", "rg16float", "rg32float", "a8fixed", "a16fixed", "a16float", "a32float", "monoalpha8fixed", "monoalpha16fixed", "monoalpha16float", "monoalpha32float"] },
+    "parmcolorspace": { label: "Parameter Color Space", page: "Common", style: "Menu", default: "srgb", menuNames: ["srgb", "srgblinear", "rec601ntsc", "rec709", "rec2020", "dcip3", "dcip3d60", "displayp3d65", "aces2065-1", "acescg", "passthrough"] },
+    "parmreferencewhite": { label: "Parameter Reference White", page: "Common", style: "Menu", default: "default", menuNames: ["default", "useparent", "sdr", "hdr", "ui"] },
+  },
+  tuplets: {
+    "resolution": ["resolutionw", "resolutionh"],
+    "aspect": ["aspect1", "aspect2"],
+  },
+} as const
+
+export const circleTOP = {
+  family: "top",
+  pars: {
+    "radiusx": { label: "Radius", page: "Circle", style: "XYZW", default: 0.4, normMin: 0.0, normMax: 1.0 },
+    "radiusy": { label: "Radius", page: "Circle", style: "XYZW", default: 0.4, normMin: 0.0, normMax: 1.0 },
+    "radiusunit": { label: "Radius Unit", page: "Circle", style: "Menu", default: "fractionaspect", menuNames: ["pixels", "fraction", "fractionaspect"] },
+    "rotate": { label: "Rotate", page: "Circle", style: null, default: 0.0 },
+    "centerx": { label: "Center", page: "Circle", style: "XYZW", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "centery": { label: "Center", page: "Circle", style: "XYZW", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "centerunit": { label: "Center Unit", page: "Circle", style: "Menu", default: "fraction", menuNames: ["pixels", "fraction", "fractionaspect"] },
+    "justifyh": { label: "Justify Horizontal", page: "Circle", style: "Menu", default: "center", menuNames: ["left", "center", "right"] },
+    "justifyv": { label: "Justify Vertical", page: "Circle", style: "Menu", default: "center", menuNames: ["bottom", "center", "top"] },
+    "fillcolorr": { label: "Fill Color", page: "Circle", style: "RGBA", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "fillcolorg": { label: "Fill Color", page: "Circle", style: "RGBA", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "fillcolorb": { label: "Fill Color", page: "Circle", style: "RGBA", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "fillalpha": { label: "Fill Alpha", page: "Circle", style: "Float", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "borderr": { label: "Border Color", page: "Circle", style: "RGBA", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "borderg": { label: "Border Color", page: "Circle", style: "RGBA", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "borderb": { label: "Border Color", page: "Circle", style: "RGBA", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "borderalpha": { label: "Border Alpha", page: "Circle", style: "Float", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "bgcolorr": { label: "Background Color", page: "Circle", style: "RGBA", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "bgcolorg": { label: "Background Color", page: "Circle", style: "RGBA", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "bgcolorb": { label: "Background Color", page: "Circle", style: "RGBA", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "bgalpha": { label: "Background Alpha", page: "Circle", style: "Float", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "premultrgbbyalpha": { label: "Pre-Multiply RGB by Alpha", page: "Circle", style: "Toggle", default: true },
+    "borderwidth": { label: "Border Width", page: "Circle", style: "Float", default: 0.0, normMin: 0.0, normMax: 0.1 },
+    "borderwidthunit": { label: "Border Width Unit", page: "Circle", style: "Menu", default: "fraction", menuNames: ["pixels", "fraction", "fractionaspect"] },
+    "borderoffset": { label: "Border Offset", page: "Circle", style: "Float", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "beginarcangle": { label: "Arc Angles", page: "Circle", style: null, default: 0.0 },
+    "endarcangle": { label: "Arc Angles", page: "Circle", style: null, default: 0.0 },
+    "antialias": { label: "Anti-Alias", page: "Circle", style: "Toggle", default: true },
+    "ispolygon": { label: "Polygon", page: "Circle", style: "Toggle", default: false },
+    "sides": { label: "Sides", page: "Circle", style: "Int", default: 3, normMin: 3.0, normMax: 40.0 },
+    "softness": { label: "Softness", page: "Circle", style: "Float", default: 0.0, normMin: 0.0, normMax: 0.2 },
+    "softnessunit": { label: "Softness Unit", page: "Circle", style: "Menu", default: "fractionaspect", menuNames: ["pixels", "fraction", "fractionaspect"] },
+    "softnessoffset": { label: "Softness Offset", page: "Circle", style: "Float", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "softnesstype": { label: "Softness Type", page: "Circle", style: "Menu", default: "halfcosine", menuNames: ["halfcosine", "linear", "hybridcubic"] },
+    "combineinput": { label: "Combine with Input", page: "Output", style: "Menu", default: "compres", menuNames: ["res", "compres"] },
+    "operand": { label: "Operation", page: "Output", style: "Menu", default: "over", menuNames: ["add", "atop", "average", "brightest", "burncolor", "burnlinear", "chromadifference", "color", "darkercolor", "difference", "dimmest", "divide", "dodge", "exclude", "freeze", "glow", "hardlight", "hardmix", "heat", "hue", "inside", "insideluminance", "inverse", "lightercolor", "luminancedifference", "maximum", "minimum", "multiply", "negate", "outside", "outsideluminance", "over", "overlay", "pinlight", "reflect", "screen", "softlight", "linearlight", "stencilluminance", "subtract", "subtractive", "under", "vividlight", "xor", "yfilm", "zfilm"] },
+    "swaporder": { label: "Swap Order", page: "Output", style: "Toggle", default: false },
+    "outputresolution": { label: "Output Resolution", page: "Common", style: "Menu", default: "useinput", menuNames: ["useinput", "eighth", "quarter", "half", "2x", "4x", "8x", "fit", "limit", "custom", "parpanel"] },
+    "resolutionw": { label: "Resolution", page: "Common", style: "Int", default: 256, normMin: 1.0, normMax: 2048.0 },
+    "resolutionh": { label: "Resolution", page: "Common", style: "Int", default: 256, normMin: 1.0, normMax: 2048.0 },
+    "resmult": { label: "Use Global Res Multiplier", page: "Common", style: "Toggle", default: true },
+    "outputaspect": { label: "Output Aspect", page: "Common", style: "Menu", default: "useinput", menuNames: ["useinput", "resolution", "custom"] },
+    "aspect1": { label: "Aspect", page: "Common", style: "Float", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "aspect2": { label: "Aspect", page: "Common", style: "Float", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "inputfiltertype": { label: "Input Smoothness", page: "Common", style: "Menu", default: "linear", menuNames: ["nearest", "linear", "mipmap"] },
+    "fillmode": { label: "Fill Viewer", page: "Common", style: "Menu", default: "best", menuNames: ["useinput", "fill", "width", "height", "best", "outside", "nativeres"] },
+    "filtertype": { label: "Viewer Smoothness", page: "Common", style: "Menu", default: "linear", menuNames: ["useinput", "nearest", "linear", "mipmap"] },
+    "npasses": { label: "Passes", page: "Common", style: "Int", default: 1, normMin: 0.0, normMax: 10.0 },
+    "chanmask": { label: "Channel Mask", page: "Common", style: "Menu", default: "15", menuNames: [] },
+    "format": { label: "Pixel Format", page: "Common", style: "Menu", default: "useinput", menuNames: ["useinput", "rgba8fixed", "rgba16float", "rgba32float", "rgb10a2fixed", "rgba16fixed", "rgba11float", "mono8fixed", "mono16fixed", "mono16float", "mono32float", "rg8fixed", "rg16fixed", "rg16float", "rg32float", "a8fixed", "a16fixed", "a16float", "a32float", "monoalpha8fixed", "monoalpha16fixed", "monoalpha16float", "monoalpha32float"] },
+    "parmcolorspace": { label: "Parameter Color Space", page: "Common", style: "Menu", default: "srgb", menuNames: ["srgb", "srgblinear", "rec601ntsc", "rec709", "rec2020", "dcip3", "dcip3d60", "displayp3d65", "aces2065-1", "acescg", "passthrough"] },
+    "parmreferencewhite": { label: "Parameter Reference White", page: "Common", style: "Menu", default: "default", menuNames: ["default", "useparent", "sdr", "hdr", "ui"] },
+  },
+  tuplets: {
+    "radius": ["radiusx", "radiusy"],
+    "center": ["centerx", "centery"],
+    "fillcolor": ["fillcolorr", "fillcolorg", "fillcolorb"],
+    "border": ["borderr", "borderg", "borderb"],
+    "bgcolor": ["bgcolorr", "bgcolorg", "bgcolorb"],
+    "arcangle": ["beginarcangle", "endarcangle"],
+    "resolution": ["resolutionw", "resolutionh"],
+    "aspect": ["aspect1", "aspect2"],
+  },
+} as const
+
+export const boxSOP = {
+  family: "sop",
+  pars: {
+    "orientbounds": { label: "Orient Bounds", page: "Box", style: "Toggle", default: false },
+    "modifybounds": { label: "Modify Bounds", page: "Box", style: "Toggle", default: false },
+    "rord": { label: "Rotate Order", page: "Box", style: "Menu", default: "xyz", menuNames: ["xyz", "xzy", "yxz", "yzx", "zxy", "zyx"] },
+    "sizex": { label: "Size", page: "Box", style: "XYZW", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "sizey": { label: "Size", page: "Box", style: "XYZW", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "sizez": { label: "Size", page: "Box", style: "XYZW", default: 1.0, normMin: 0.0, normMax: 1.0 },
+    "tx": { label: "Center", page: "Box", style: "XYZW", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "ty": { label: "Center", page: "Box", style: "XYZW", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "tz": { label: "Center", page: "Box", style: "XYZW", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "rx": { label: "Rotate", page: "Box", style: "XYZW", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "ry": { label: "Rotate", page: "Box", style: "XYZW", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "rz": { label: "Rotate", page: "Box", style: "XYZW", default: 0.0, normMin: 0.0, normMax: 1.0 },
+    "s": { label: "Scale", page: "Box", style: "Float", default: 1.0, normMin: 0.0, normMax: 10.0 },
+    "reverseanchors": { label: "Reverse Anchors", page: "Box", style: "Toggle", default: false },
+    "anchoru": { label: "Anchor U", page: "Box", style: "Float", default: 0.5, normMin: 0.0, normMax: 1.0 },
+    "anchorv": { label: "Anchor V", page: "Box", style: "Float", default: 0.5, normMin: 0.0, normMax: 1.0 },
+    "anchorw": { label: "Anchor W", page: "Box", style: "Float", default: 0.5, normMin: 0.0, normMax: 1.0 },
+    "dodivs": { label: "Use Divisions", page: "Box", style: "Toggle", default: false },
+    "divsx": { label: "Divisions", page: "Box", style: "Int", default: 3, normMin: 1.0, normMax: 50.0 },
+    "divsy": { label: "Divisions", page: "Box", style: "Int", default: 3, normMin: 1.0, normMax: 50.0 },
+    "divsz": { label: "Divisions", page: "Box", style: "Int", default: 3, normMin: 1.0, normMax: 50.0 },
+    "rebar": { label: "Enforcement Bars", page: "Box", style: "Toggle", default: false },
+    "consolidatepts": { label: "Consolidate Corner Points", page: "Box", style: "Toggle", default: false },
+    "texture": { label: "Texture Coordinates", page: "Box", style: "Menu", default: "boxinside", menuNames: ["off", "boxinside", "faceinside", "cubemapinside", "boxoutside", "faceoutside", "cubemapoutside"] },
+    "normals": { label: "Compute Normals", page: "Box", style: "Toggle", default: true },
+  },
+  tuplets: {
+    "size": ["sizex", "sizey", "sizez"],
+    "t": ["tx", "ty", "tz"],
+    "r": ["rx", "ry", "rz"],
+    "divs": ["divsx", "divsy", "divsz"],
+  },
+} as const
+
+export const trimCHOP = {
+  family: "chop",
+  pars: {
+    "relative": { label: "Unit Values", page: "Trim", style: "Menu", default: "rel", menuNames: ["abs", "rel", "cur", "slice"] },
+    "start": { label: "Start", page: "Trim", style: "Float", default: 0.0, normMin: -100.0, normMax: 100.0 },
+    "startunit": { label: "Start Unit", page: "Trim", style: "Menu", default: "samples", menuNames: ["samples", "frames", "seconds", "fraction"] },
+    "end": { label: "End", page: "Trim", style: "Float", default: 0.0, normMin: -100.0, normMax: 100.0 },
+    "endunit": { label: "End Unit", page: "Trim", style: "Menu", default: "samples", menuNames: ["samples", "frames", "seconds", "fraction"] },
+    "discard": { label: "Discard", page: "Trim", style: "Menu", default: "exterior", menuNames: ["exterior", "interior"] },
+    "shiftstart": { label: "Shift Start to 0", page: "Trim", style: "Toggle", default: true },
+    "timeslice": { label: "Time Slice", page: "Common", style: "Toggle", default: false },
+    "scope": { label: "Scope", page: "Common", style: "StrMenu", default: "*", menuNames: ["*"] },
+    "srselect": { label: "Sample Rate Match", page: "Common", style: "Menu", default: "max", menuNames: ["first", "max", "min", "err"] },
+    "exportmethod": { label: "Export Method", page: "Common", style: "Menu", default: "datindex", menuNames: ["datindex", "datname", "autoname"] },
+    "autoexportroot": { label: "Export Root", page: "Common", style: "OP", default: ".." },
+    "exporttable": { label: "Export Table", page: "Common", style: "DAT", default: "" },
+    "renamefrom": { label: "Rename from", page: "Common", style: "StrMenu", default: "*", menuNames: ["*"] },
+    "renameto": { label: "Rename to", page: "Common", style: "StrMenu", default: "", menuNames: ["*"] },
+  },
+  tuplets: {
+  },
+} as const
+
 export type TdOperators = {
   noiseTOP: typeof noiseTOP
   levelTOP: typeof levelTOP
@@ -2076,6 +2232,10 @@ export type TdOperators = {
   cameraCOMP: typeof cameraCOMP
   lightCOMP: typeof lightCOMP
   environmentlightCOMP: typeof environmentlightCOMP
+  feedbackTOP: typeof feedbackTOP
+  circleTOP: typeof circleTOP
+  boxSOP: typeof boxSOP
+  trimCHOP: typeof trimCHOP
 }
 
 export type TdOperatorType = keyof TdOperators

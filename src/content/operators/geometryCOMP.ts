@@ -73,12 +73,42 @@ const geometryCOMP: Operator<'geometryCOMP'> = {
       insteadOf: { none: 'Instance positions always come from data; that\'s the point of instancing.' },
     },
     {
+      tdName: 'instancety',
+      label: 'Translate Y',
+      visualEffect: 'Moves each copy up or down using a channel or attribute.',
+      oneLiner: 'Which value moves each copy along Y.',
+      whenToUse: 'Pick the Y of each point, like P(1) when a Grid SOP supplies the positions.',
+      insteadOf: { none: 'Instance positions always come from data; that\'s the point of instancing.' },
+    },
+    {
       tdName: 'instancetz',
       label: 'Translate Z',
       visualEffect: 'Spreads the copies in depth using a channel\'s values.',
       oneLiner: 'Which channel moves each copy along Z.',
       whenToUse: 'Use it to stack copies away from the camera, as the line build does with its clones channel.',
       insteadOf: { none: 'Instance positions always come from data; that\'s the point of instancing.' },
+    },
+    {
+      tdName: 'instancesop',
+      label: 'Scale OP',
+      visualEffect: 'Lets a different operator decide each copy\'s size, separately from where it goes.',
+      oneLiner: 'The operator that supplies the scale values, if not the Default Instance OP.',
+      whenToUse: 'Use it to size copies from one source while placing them from another, like a Noise TOP sizing boxes placed by a grid.',
+      insteadOf: {
+        alternative: 'one operator for everything',
+        consequence: 'means building a single CHOP that holds positions and sizes together, which takes more steps.',
+      },
+    },
+    {
+      tdName: 'instancesy',
+      label: 'Scale Y',
+      visualEffect: 'Stretches each copy vertically by its own value.',
+      oneLiner: 'Which value scales each copy along Y.',
+      whenToUse: 'Use a colour channel from a Scale OP TOP, like r from a noise image, to make a field of boxes of different heights.',
+      insteadOf: {
+        alternative: 'the same scale for every copy',
+        consequence: 'makes every copy identical, so the data has nothing to show.',
+      },
     },
     {
       tdName: 'material',

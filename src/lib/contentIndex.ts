@@ -1,13 +1,11 @@
 import { familyOrder } from '@/constants/families'
-import { comingSoon } from '@/content/comingSoon'
 import { concepts } from '@/content/concepts'
 import { families } from '@/content/families'
+import { topics } from '@/content/topics'
 import type {
   AnyOperator,
   AnyParameter,
   Build,
-  ComingSoonNodeId,
-  ComingSoonTopic,
   Concept,
   ConceptNodeId,
   Family,
@@ -20,6 +18,8 @@ import type {
   NodeId,
   OperatorNodeId,
   ParameterNodeId,
+  Topic,
+  TopicNodeId,
 } from '@/content/types'
 import { isPlaygroundControl } from '@/lib/playground'
 import type { KnownContent } from '@/lib/urlState'
@@ -37,7 +37,7 @@ export type MapNode =
       operator: AnyOperator
     }
   | { kind: 'concept'; id: ConceptNodeId; label: string; parent: NodeId; concept: Concept }
-  | { kind: 'soon'; id: ComingSoonNodeId; label: string; parent: 'root'; topic: ComingSoonTopic }
+  | { kind: 'topic'; id: TopicNodeId; label: string; parent: 'root'; topic: Topic }
 
 const operators = Object.values(
   import.meta.glob<AnyOperator>('@/content/operators/*.ts', { eager: true, import: 'default' }),
@@ -100,8 +100,8 @@ for (const concept of concepts) {
   addNode({ kind: 'concept', id: concept.id, label: concept.label, parent: concept.parent, concept })
 }
 
-for (const topic of comingSoon) {
-  addNode({ kind: 'soon', id: topic.id, label: topic.label, parent: 'root', topic })
+for (const topic of topics) {
+  addNode({ kind: 'topic', id: topic.id, label: topic.label, parent: 'root', topic })
 }
 
 const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]))
@@ -234,4 +234,13 @@ export function listOperators(): AnyOperator[] {
 
 export function listLessons(): Lesson[] {
   return lessons
+}
+
+export function listTopics(): Topic[] {
+  return topics
+}
+
+export function getTopicLesson(id: NodeId): Lesson | undefined {
+  const node = nodes.get(id)
+  return node?.kind === 'topic' ? lessonById.get(node.topic.lesson) : undefined
 }

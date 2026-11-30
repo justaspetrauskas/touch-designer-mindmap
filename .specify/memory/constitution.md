@@ -1,13 +1,13 @@
 <!--
 Sync Impact Report
-- Version change: 1.1.0 → 1.2.0 (MINOR: new principle added)
-- Modified principles: none renamed
-- Added principles: VII. Minimal Components, Separate Constants
-- Expanded sections: Product Constraints (styling follows the frontend-component-style
-  convention); Development Workflow (no automated tests for now; Playwright gate removed)
-- Removed sections: none
+- Version change: 1.2.0 → 1.3.0 (MINOR: principle II relaxed)
+- Modified principles: II. One Lesson Shape. The build ladder may have 1–4 builds (was 2–4),
+  so a topic lesson can ship with one checked build and grow later (feature 004, scope agreed
+  with the user on 2026-11-30)
+- Added or removed sections: none
 - Deferred TODOs: none
-- History: 1.0.0 (2026-11-29) initial ratification; 1.1.0 (2026-11-29) Context7 + Lucide
+- History: 1.0.0 (2026-11-29) initial ratification; 1.1.0 Context7 + Lucide; 1.2.0 minimal
+  components, constants, no tests
 -->
 
 # TouchDesigner Mind Map Constitution
@@ -31,7 +31,7 @@ Every topic lesson MUST follow the same five parts, modelled on the Noise lesson
 
 1. **Concept**: 2–3 sentences on what it is and why you would reach for it.
 2. **Anatomy**: the operator's parameters as a mind map branch, one line each.
-3. **Build ladder**: 2–4 builds where each reuses the previous output in a new way or a new
+3. **Build ladder**: 1–4 builds. With more than one, each reuses the previous output in a new way or a new
    operator family (e.g. 2D texture → 3D displacement → CHOP data/animation). Each step names
    the operator, why it is there, and the parameter values that matter.
 4. **Swaps**: "instead of X → consequence" cards.
@@ -134,4 +134,4 @@ Interactivity exists to make cause and effect visible, not for decoration.
   section, PATCH for wording fixes.
 - `/speckit-analyze` is run before `/speckit-implement` on each feature to check compliance.
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
+**Version**: 1.3.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-12-01
