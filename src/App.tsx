@@ -15,6 +15,7 @@ import type { LinkTarget, NodeId } from '@/content/types'
 import { useDismissible } from '@/hooks/useDismissible'
 import { useUrlState } from '@/hooks/useUrlState'
 import { getGoal, getLesson } from '@/lib/contentIndex'
+import { selectedNodeFor } from '@/lib/selection'
 import '@/App.css'
 
 const noHighlights: NodeId[] = []
@@ -28,7 +29,7 @@ export default function App() {
   const lesson = view.kind === 'lesson' ? getLesson(view.lesson) : undefined
   const goal = view.kind === 'goal' ? getGoal(view.goal) : undefined
   const highlightedIds = useMemo(() => goal?.path.map((step) => step.node) ?? noHighlights, [goal])
-  const selectedId: NodeId = view.kind === 'node' ? view.node : (lesson?.operator ?? 'root')
+  const selectedId = selectedNodeFor(view)
 
   function handleSelect(id: NodeId) {
     push(id === 'root' ? {} : { node: id })

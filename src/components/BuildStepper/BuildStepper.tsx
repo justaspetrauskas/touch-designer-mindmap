@@ -30,7 +30,7 @@ export default function BuildStepper({ build, step, onStep, onOpenOperator }: Bu
         />
       </div>
       <BuildNetwork build={build} step={step} onOpenOperator={onOpenOperator} />
-      <BuildStepCard step={build.steps[step]} />
+      <BuildStepCard step={build.steps[step]} onOpenNode={onOpenOperator} />
       {isLast && (
         <figure className="BuildStepper-result">
           <img className="BuildStepper-image" src={build.resultImage} alt={build.result} />

@@ -13,6 +13,8 @@ import type {
   Family,
   FamilyId,
   Goal,
+  GoalParameterStep,
+  GoalStep,
   Lesson,
   Link,
   NodeId,
@@ -60,6 +62,14 @@ export function operatorNodeId(operator: AnyOperator): OperatorNodeId {
 
 export function parameterNodeId(operator: AnyOperator, parameter: AnyParameter): ParameterNodeId {
   return `par:${operator.tdType}.${parameter.tdName}` as ParameterNodeId
+}
+
+export function isParameterStep(step: GoalStep): step is GoalParameterStep {
+  return step.node.startsWith('par:')
+}
+
+export function goalStepOperator(step: GoalStep): OperatorNodeId {
+  return isParameterStep(step) ? (`op:${step.node.slice('par:'.length).split('.')[0]}` as OperatorNodeId) : step.node
 }
 
 addNode({ kind: 'root', id: 'root', label: 'TouchDesigner', parent: null })
@@ -140,6 +150,16 @@ for (const lesson of lessons) {
 
 for (const goal of goals) {
   goal.path.forEach((step) => requireNode(step.node, `Goal "${goal.id}"`))
+  const goalOperators = new Set(goal.path.map(goalStepOperator))
+  for (const step of goal.path) {
+    const links = [...('inputs' in step ? (step.inputs ?? []) : []), ...(step.references ?? [])]
+    for (const id of links) {
+      if (id === goalStepOperator(step)) throw new Error(`Goal "${goal.id}" step "${step.node}" links to itself`)
+      if (!goalOperators.has(id)) {
+        throw new Error(`Goal "${goal.id}" step "${step.node}" links to "${id}", which isn't part of the goal`)
+      }
+    }
+  }
   for (const { lesson, build } of goal.builds) {
     if (getBuildOrUndefined(lesson, build) === undefined) {
       throw new Error(`Goal "${goal.id}" links to unknown build "${lesson}/${build}"`)

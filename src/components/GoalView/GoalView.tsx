@@ -1,3 +1,4 @@
+import GoalNetwork from '@/components/GoalView/GoalNetwork'
 import { uiText } from '@/constants/uiText'
 import type { Goal, NodeId } from '@/content/types'
 import { getBuild, getNode } from '@/lib/contentIndex'
@@ -17,6 +18,11 @@ export default function GoalView({ goal, onOpenNode, onOpenBuild }: GoalViewProp
         <h2 className="GoalView-title">{goal.title}</h2>
       </header>
       <p>{goal.summary}</p>
+
+      <section className="GoalView-section">
+        <h3 className="GoalView-heading">{uiText.goalNetworkHeading}</h3>
+        <GoalNetwork goal={goal} onOpenNode={onOpenNode} />
+      </section>
 
       <section className="GoalView-section">
         <h3 className="GoalView-heading">{uiText.goalPath}</h3>

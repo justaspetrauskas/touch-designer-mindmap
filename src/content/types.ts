@@ -113,10 +113,20 @@ export type Lesson = {
   further: Link[]
 }
 
-export type GoalStep = {
-  node: NodeId
+export type GoalOperatorStep = {
+  node: OperatorNodeId
   why: string
+  inputs?: OperatorNodeId[]
+  references?: OperatorNodeId[]
 }
+
+export type GoalParameterStep = {
+  node: ParameterNodeId
+  why: string
+  references?: OperatorNodeId[]
+}
+
+export type GoalStep = GoalOperatorStep | GoalParameterStep
 
 export type Goal = {
   id: string

@@ -1,9 +1,15 @@
 import { uiText } from '@/constants/uiText'
-import type { AnyBuildStep } from '@/content/types'
+import type { AnyBuildStep, NodeId } from '@/content/types'
 import { getOperator } from '@/lib/contentIndex'
+import { settingInfo } from '@/lib/settings'
 import '@/components/BuildStepper/BuildStepCard.css'
 
-export default function BuildStepCard({ step }: { step: AnyBuildStep }) {
+type BuildStepCardProps = {
+  step: AnyBuildStep
+  onOpenNode: (id: NodeId) => void
+}
+
+export default function BuildStepCard({ step, onOpenNode }: BuildStepCardProps) {
   const operator = getOperator(step.operator)
   return (
     <div className="BuildStepCard">
@@ -22,14 +28,29 @@ export default function BuildStepCard({ step }: { step: AnyBuildStep }) {
         <p className="BuildStepCard-defaults">{uiText.defaultSettings}</p>
       ) : (
         <dl className="BuildStepCard-settings">
-          {step.settings.map(({ par, value }) => (
-            <div key={par} className="BuildStepCard-setting">
-              <dt>
-                <code>{par}</code>
-              </dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
+          {step.settings.map(({ par, value }) => {
+            const { label, shortName, nodeId } = settingInfo(step.operator, par)
+            return (
+              <div key={par} className="BuildStepCard-setting">
+                <dt>
+                  {nodeId === undefined ? (
+                    label
+                  ) : (
+                    <button
+                      type="button"
+                      className="BuildStepCard-link"
+                      aria-label={uiText.openParameter(label)}
+                      onClick={() => onOpenNode(nodeId)}
+                    >
+                      {label}
+                    </button>
+                  )}{' '}
+                  <code className="BuildStepCard-short">{shortName}</code>
+                </dt>
+                <dd>{value}</dd>
+              </div>
+            )
+          })}
         </dl>
       )}
     </div>

@@ -13,26 +13,32 @@ const audioFabric: Goal = {
     {
       node: 'op:audiospectrumCHOP',
       why: 'Split the sound into frequencies so the bass can drive big folds and the highs can drive fine detail.',
+      inputs: ['op:audiofileinCHOP'],
     },
     {
       node: 'op:analyzeCHOP',
       why: 'Reduce each frequency range to a single level, for example the RMS power (steady loudness) of the bass.',
+      inputs: ['op:audiospectrumCHOP'],
     },
     {
       node: 'op:lagCHOP',
       why: 'Smooth the levels. Skip this and the fabric jitters and flickers on every beat.',
+      inputs: ['op:analyzeCHOP'],
     },
     {
       node: 'op:mathCHOP',
       why: 'Remap the levels into useful ranges, for example bass 0–0.3 into Amplitude 0.1–0.6.',
+      inputs: ['op:lagCHOP'],
     },
     {
       node: 'par:noiseTOP.amp',
       why: 'Bass drives Amplitude: loud moments make deeper wrinkles.',
+      references: ['op:mathCHOP'],
     },
     {
       node: 'par:noiseTOP.period',
       why: 'Highs can nudge Period down, so busy music gives finer, tighter wrinkles.',
+      references: ['op:mathCHOP'],
     },
     {
       node: 'par:noiseTOP.t',
@@ -45,6 +51,12 @@ const audioFabric: Goal = {
     {
       node: 'op:pbrMAT',
       why: 'Displaces the sheet with the noise as a height map, exactly as in the displacement build.',
+      references: ['op:noiseTOP'],
+    },
+    {
+      node: 'op:geometryCOMP',
+      why: 'Puts the sheet and its material together so it can be rendered.',
+      references: ['op:gridSOP', 'op:pbrMAT'],
     },
   ],
   builds: [{ lesson: 'noise', build: 'displacement-3d' }],

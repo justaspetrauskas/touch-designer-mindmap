@@ -1,4 +1,5 @@
 .MindMapNode {
+  --map-node-family: var(--color-map-dot);
   cursor: pointer;
   outline: none;
 }
@@ -18,11 +19,6 @@
   fill: var(--color-bg-muted);
 }
 
-.MindMapNode:focus-visible .MindMapNode-hit {
-  stroke: var(--color-focus-ring);
-  stroke-width: var(--size-focus-ring);
-}
-
 .MindMapNode-label {
   fill: var(--color-text);
   font-family: var(--font-family-base);
@@ -35,7 +31,7 @@
 }
 
 .MindMapNode-dot {
-  fill: var(--color-map-dot);
+  fill: var(--map-node-family);
 }
 
 .MindMapNode--root .MindMapNode-label {
@@ -49,32 +45,32 @@
   stroke-width: var(--size-map-line);
 }
 
-.MindMapNode--top .MindMapNode-dot {
-  fill: var(--color-family-top);
+.MindMapNode--top {
+  --map-node-family: var(--color-family-top);
 }
 
-.MindMapNode--chop .MindMapNode-dot {
-  fill: var(--color-family-chop);
+.MindMapNode--chop {
+  --map-node-family: var(--color-family-chop);
 }
 
-.MindMapNode--sop .MindMapNode-dot {
-  fill: var(--color-family-sop);
+.MindMapNode--sop {
+  --map-node-family: var(--color-family-sop);
 }
 
-.MindMapNode--pop .MindMapNode-dot {
-  fill: var(--color-family-pop);
+.MindMapNode--pop {
+  --map-node-family: var(--color-family-pop);
 }
 
-.MindMapNode--dat .MindMapNode-dot {
-  fill: var(--color-family-dat);
+.MindMapNode--dat {
+  --map-node-family: var(--color-family-dat);
 }
 
-.MindMapNode--mat .MindMapNode-dot {
-  fill: var(--color-family-mat);
+.MindMapNode--mat {
+  --map-node-family: var(--color-family-mat);
 }
 
-.MindMapNode--comp .MindMapNode-dot {
-  fill: var(--color-family-comp);
+.MindMapNode--comp {
+  --map-node-family: var(--color-family-comp);
 }
 
 .MindMapNode--soon .MindMapNode-line {
@@ -109,4 +105,16 @@
 
 .MindMapNode--highlighted .MindMapNode-hit {
   fill: var(--color-highlight);
+}
+
+.MindMapNode--selected .MindMapNode-hit,
+.MindMapNode--selected:hover .MindMapNode-hit {
+  fill: color-mix(in srgb, var(--map-node-family) var(--mix-map-selected), var(--color-surface));
+  stroke: var(--map-node-family);
+  stroke-width: var(--size-map-selected-outline);
+}
+
+.MindMapNode:focus-visible .MindMapNode-hit {
+  stroke: var(--color-focus-ring);
+  stroke-width: var(--size-focus-ring);
 }
