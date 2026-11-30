@@ -48,7 +48,7 @@ The build's `result` says the real thing moves, where it does.
 
 ## Phase 2: User Story 1 - Audio reactivity (P1) 🎯 MVP
 
-- [ ] T011 [US1] Write `src/content/lessons/audioReactivity.ts` (key operator `op:audiospectrumCHOP`, build `bass-noise` from the prototype, swaps including "bass bands 16–31 vs the first bands" and "no Lag → flicker")
+- [X] T011 [US1] Write `src/content/lessons/audioReactivity.ts` (key operator `op:audiospectrumCHOP`, build `bass-noise` from the prototype, swaps including "bass bands 16–31 vs the first bands" and "no Lag → flicker")
 
 ## Phase 3: User Story 2 - Feedback loops (P2)
 
