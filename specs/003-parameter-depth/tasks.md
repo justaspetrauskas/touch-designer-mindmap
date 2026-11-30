@@ -104,8 +104,8 @@ For every operator in a content task:
 
 **Independent Test**: quickstart checks 1 and 4
 
-- [ ] T019 [US3] Browser check: the start view matches the main branch (compare node labels with and without this feature). Then expand every operator in turn, checking for overlapping labels. Fix any layout issue in `src/constants/map.ts` only if one appears
-- [ ] T020 [US3] Order check: for five operators from different families, compare the parameter order on the map with the order on their Derivative docs page and in TouchDesigner's parameter dialog (MCP screenshot of the dialog)
+- [X] T019 [US3] Browser check: the start view matches the main branch (compare node labels with and without this feature). Then expand every operator in turn, checking for overlapping labels. Fix any layout issue in `src/constants/map.ts` only if one appears
+- [X] T020 [US3] Order check: for five operators from different families, compare the parameter order on the map with the order on their Derivative docs page and in TouchDesigner's parameter dialog (MCP screenshot of the dialog)
 
 ---
 

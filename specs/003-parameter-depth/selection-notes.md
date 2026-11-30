@@ -76,3 +76,12 @@ The Noise TOP keeps its 14 parameters from the pilot and gains Output Resolution
 | SSAO TOP (`ssaoTOP`) | quality, ssaoradius, contrast, attenuation, blurradius, combinewithcolor | — | Quality, radius, contrast, attenuation, blur and combine-with-colour are what you tune for crease shadows. Sample directions/steps skipped as fine-tuning covered by Quality. |
 | TOP to CHOP (`toptoCHOP`) | top, downloadtype, r, g, b, a, crop | g, b, a | Green/Blue/Alpha are lesson settings (cleared); TOP reference, download type, red and crop complete what matters for reading pixels. |
 | Transform TOP (`transformTOP`) | t, rotate, s, p, bgcolor, extend | s | Scale is the lesson setting; translate, rotate, pivot, background and extend are the rest of its main page. |
+
+## Readability and order checks (T019–T020, 2026-12-01)
+
+- Start view: 13 nodes, identical to `main` (root, 7 families, Converters, 4 coming-soon topics).
+- Every one of the 38 operators expanded in turn: no overlapping labels. The longest list is
+  the Noise TOP (16 parameters plus its concept).
+- Order: Level TOP, Math CHOP, Grid SOP, PBR MAT and Light COMP match the order on Derivative's
+  docs pages as well as the export. The build's order rule covers all operators against the
+  export.
