@@ -36,6 +36,6 @@ expression. Each operator type appears once per goal.
 
 ## Phase 6: Polish
 
-- [ ] T009 Capture the four result images from TouchDesigner as WebP into `public/images/goals/` (audio and moving effects after a few seconds; never from a camera), and set each goal's `result` and `resultImage`
+- [X] T009 Capture the four result images from TouchDesigner as WebP into `public/images/goals/` (audio and moving effects after a few seconds; never from a camera), and set each goal's `result` and `resultImage`
 - [ ] T010 Browser: quickstart checks 1–3, and update `README.md` to mention `build_goal_projects.py`
 - [ ] T011 axe on each goal (temporary file, removed afterwards), bundle ≤ 200 KB, run all quickstart checks
