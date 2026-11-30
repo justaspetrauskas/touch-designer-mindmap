@@ -35,6 +35,17 @@ const lightCOMP: Operator<'lightCOMP'> = {
       },
     },
     {
+      tdName: 'lookat',
+      label: 'Look At',
+      visualEffect: 'Keeps the light aimed at an object wherever either of them moves.',
+      oneLiner: 'Another 3D component the light always points at.',
+      whenToUse: 'Point it at your Geometry COMP, like geo1 in the 3D basics build, so the object is always lit from the light\'s side.',
+      insteadOf: {
+        alternative: 'aiming with Rotate by hand',
+        consequence: 'needs adjusting every time the light or object moves.',
+      },
+    },
+    {
       tdName: 'c',
       label: 'Light Color',
       visualEffect: 'Tints everything the light touches.',

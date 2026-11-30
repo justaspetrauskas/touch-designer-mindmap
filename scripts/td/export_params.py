@@ -11,6 +11,7 @@ OPERATOR_TYPES = [
     'noisePOP',
     'pbrMAT',
     'geometryCOMP', 'cameraCOMP', 'lightCOMP', 'environmentlightCOMP',
+    'feedbackTOP', 'circleTOP', 'boxSOP', 'trimCHOP',
 ]
 
 NUMERIC_STYLES = {'Float', 'Int', 'XY', 'XYZ', 'XYZW', 'UV', 'UVW', 'WH', 'RGB', 'RGBA'}

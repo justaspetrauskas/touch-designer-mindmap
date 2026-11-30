@@ -24,6 +24,12 @@ export type KnownContent = {
   isPlaygroundControl: (par: string) => par is PlaygroundControlId
 }
 
+const legacyTopicPrefix = 'soon:'
+
+function legacyNodeId(value: string | null): string | null {
+  return value?.startsWith(legacyTopicPrefix) ? `topic:${value.slice(legacyTopicPrefix.length)}` : value
+}
+
 function clampStep(raw: string | null, count: number): number {
   const step = Number.parseInt(raw ?? '0', 10)
   if (Number.isNaN(step)) return 0
@@ -56,7 +62,7 @@ function parseView(params: URLSearchParams, known: KnownContent, unknown: string
     return { kind: 'lesson', lesson, build, step: clampStep(params.get(urlParams.step), count) }
   }
 
-  const node = params.get(urlParams.node)
+  const node = legacyNodeId(params.get(urlParams.node))
   if (node !== null) {
     if (known.isNode(node)) return { kind: 'node', node }
     unknown.push(node)

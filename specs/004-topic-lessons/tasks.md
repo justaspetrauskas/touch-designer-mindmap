@@ -31,16 +31,16 @@ The build's `result` says the real thing moves, where it does.
 
 ## Phase 1: Foundation (Blocking)
 
-- [ ] T001 Amend `.specify/memory/constitution.md` principle II to allow 1–4 builds, with a Sync Impact Report and version 1.3.0
-- [ ] T002 In `src/content/types.ts`: change `Lesson.builds` to `[Build, ...Build[]]`, replace `ComingSoonTopic` with `Topic` (`id: topic:${string}`, `label`, `lesson`), and replace `ComingSoonNodeId` with `TopicNodeId` in `NodeId`
-- [ ] T003 Replace `src/content/comingSoon.ts` with `src/content/topics.ts` (4 topics, same labels and order, `lesson` ids `audio-reactivity`, `feedback-loops`, `instancing`, `scene-basics`)
-- [ ] T004 Update `src/lib/contentIndex.ts`: map node kind `soon` → `topic`, add `getTopicLesson(id)`, and update every `soon` reference (search `src/` for `'soon'` and `soon:`, including the MindMap modifier class, DetailPanel subtitle and body, and lesson content links)
-- [ ] T005 In `src/lib/urlState.ts`, rewrite an incoming `soon:<slug>` node value to `topic:<slug>` before validation
-- [ ] T006 In `src/App.tsx`, render `LessonView` for a node view whose node is a topic, using that topic's lesson
-- [ ] T007 Add `feedbackTOP`, `circleTOP`, `boxSOP` and `trimCHOP` to `OPERATOR_TYPES` in `scripts/td/export_params.py`, run it in TouchDesigner, then run `node scripts/td/export_labels.mjs`
-- [ ] T008 [P] Write operator files with key parameters (003 rules, docs via `scripts/docs/extract_params.mjs`): `src/content/operators/feedbackTOP.ts`, `circleTOP.ts`, `boxSOP.ts`, `trimCHOP.ts`, and record them in `specs/004-topic-lessons/selection-notes.md`
-- [ ] T009 Add to `src/lib/contentChecks.ts`: no two lessons share a key operator, and every topic's lesson exists
-- [ ] T010 Run `npm run build`. It's expected to fail only because the four topic lessons don't exist yet
+- [X] T001 Amend `.specify/memory/constitution.md` principle II to allow 1–4 builds, with a Sync Impact Report and version 1.3.0
+- [X] T002 In `src/content/types.ts`: change `Lesson.builds` to `[Build, ...Build[]]`, replace `ComingSoonTopic` with `Topic` (`id: topic:${string}`, `label`, `lesson`), and replace `ComingSoonNodeId` with `TopicNodeId` in `NodeId`
+- [X] T003 Replace `src/content/comingSoon.ts` with `src/content/topics.ts` (4 topics, same labels and order, `lesson` ids `audio-reactivity`, `feedback-loops`, `instancing`, `scene-basics`)
+- [X] T004 Update `src/lib/contentIndex.ts`: map node kind `soon` → `topic`, add `getTopicLesson(id)`, and update every `soon` reference (search `src/` for `'soon'` and `soon:`, including the MindMap modifier class, DetailPanel subtitle and body, and lesson content links)
+- [X] T005 In `src/lib/urlState.ts`, rewrite an incoming `soon:<slug>` node value to `topic:<slug>` before validation
+- [X] T006 In `src/App.tsx`, render `LessonView` for a node view whose node is a topic, using that topic's lesson
+- [X] T007 Add `feedbackTOP`, `circleTOP`, `boxSOP` and `trimCHOP` to `OPERATOR_TYPES` in `scripts/td/export_params.py`, run it in TouchDesigner, then run `node scripts/td/export_labels.mjs`
+- [X] T008 [P] Write operator files with key parameters (003 rules, docs via `scripts/docs/extract_params.mjs`): `src/content/operators/feedbackTOP.ts`, `circleTOP.ts`, `boxSOP.ts`, `trimCHOP.ts`, and record them in `specs/004-topic-lessons/selection-notes.md`
+- [X] T009 Add to `src/lib/contentChecks.ts`: no two lessons share a key operator, and every topic's lesson exists
+- [X] T010 Run `npm run build`. It's expected to fail only because the four topic lessons don't exist yet
 
 **Checkpoint**: Foundation in place. The build reports the 4 missing lessons
 

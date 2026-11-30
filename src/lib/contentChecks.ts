@@ -1,6 +1,6 @@
 import { tdLabels } from '@/content/generated/tdLabels'
 import type { AnyOperator, AnyParameter, Explainer } from '@/content/types'
-import { isNodeId, listGoals, listLessons, listOperators } from '@/lib/contentIndex'
+import { getLesson, isNodeId, listGoals, listLessons, listOperators, listTopics } from '@/lib/contentIndex'
 import { settingInfo } from '@/lib/settings'
 
 const minTextLength = 15
@@ -66,10 +66,23 @@ function checkLinks(failures: string[]) {
   }
 }
 
+function checkLessons(failures: string[]) {
+  const byOperator = new Map<string, string>()
+  for (const lesson of listLessons()) {
+    const other = byOperator.get(lesson.operator)
+    if (other !== undefined) failures.push(`Lesson: "${lesson.id}" and "${other}" share key operator ${lesson.operator}`)
+    byOperator.set(lesson.operator, lesson.id)
+  }
+  for (const topic of listTopics()) {
+    if (getLesson(topic.lesson) === undefined) failures.push(`Topic: ${topic.id} points at missing lesson "${topic.lesson}"`)
+  }
+}
+
 export function contentFailures(): string[] {
   const failures: string[] = []
   listOperators().forEach((operator) => checkOperator(operator, failures))
   checkLinks(failures)
+  checkLessons(failures)
   return failures
 }
 

@@ -598,9 +598,9 @@ const noise: Lesson = {
   ],
   further: [
     { label: 'Goal: audio-reactive fabric with wrinkles', target: { goal: 'audio-fabric' } },
-    { label: 'Audio reactivity (coming soon)', target: { node: 'soon:audio-reactivity' } },
-    { label: 'Feedback loops (coming soon)', target: { node: 'soon:feedback' } },
-    { label: 'Instancing (coming soon)', target: { node: 'soon:instancing' } },
+    { label: 'Audio reactivity', target: { node: 'topic:audio-reactivity' } },
+    { label: 'Feedback loops', target: { node: 'topic:feedback' } },
+    { label: 'Instancing', target: { node: 'topic:instancing' } },
   ],
 }
 
