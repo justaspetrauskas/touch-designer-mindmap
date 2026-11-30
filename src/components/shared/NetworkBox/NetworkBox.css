@@ -1,0 +1,103 @@
+.NetworkBox {
+  --network-box-family: var(--color-border);
+  cursor: pointer;
+  outline: none;
+}
+
+.NetworkBox-box {
+  fill: var(--color-surface);
+  stroke: var(--network-box-family);
+  stroke-width: var(--size-map-line);
+  rx: var(--radius-sm);
+}
+
+.NetworkBox-bar {
+  fill: var(--network-box-family);
+}
+
+.NetworkBox--top,
+.NetworkBox-bar--top {
+  --network-box-family: var(--color-family-top);
+}
+
+.NetworkBox--chop,
+.NetworkBox-bar--chop {
+  --network-box-family: var(--color-family-chop);
+}
+
+.NetworkBox--sop,
+.NetworkBox-bar--sop {
+  --network-box-family: var(--color-family-sop);
+}
+
+.NetworkBox--pop,
+.NetworkBox-bar--pop {
+  --network-box-family: var(--color-family-pop);
+}
+
+.NetworkBox--dat,
+.NetworkBox-bar--dat {
+  --network-box-family: var(--color-family-dat);
+}
+
+.NetworkBox--mat,
+.NetworkBox-bar--mat {
+  --network-box-family: var(--color-family-mat);
+}
+
+.NetworkBox--comp,
+.NetworkBox-bar--comp {
+  --network-box-family: var(--color-family-comp);
+}
+
+.NetworkBox--current .NetworkBox-box {
+  stroke-width: var(--size-map-line-selected);
+  filter: drop-shadow(var(--shadow-network-current));
+}
+
+.NetworkBox-header,
+.NetworkBox-row {
+  outline: none;
+}
+
+.NetworkBox-hit {
+  fill: transparent;
+}
+
+.NetworkBox[role='button']:hover .NetworkBox-hit,
+.NetworkBox-header[role='button']:hover .NetworkBox-hit,
+.NetworkBox-row:hover .NetworkBox-hit {
+  fill: var(--color-bg-muted);
+}
+
+.NetworkBox[role='button']:focus-visible .NetworkBox-box {
+  stroke: var(--color-focus-ring);
+  stroke-width: var(--size-focus-ring);
+}
+
+.NetworkBox-header:focus-visible .NetworkBox-hit,
+.NetworkBox-row:focus-visible .NetworkBox-hit {
+  stroke: var(--color-focus-ring);
+  stroke-width: var(--size-focus-ring);
+}
+
+.NetworkBox-name {
+  fill: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.NetworkBox-name--code {
+  font-family: var(--font-family-mono);
+}
+
+.NetworkBox-type,
+.NetworkBox-param {
+  fill: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.NetworkBox-param {
+  fill: var(--color-primary-hover);
+  text-decoration: underline;
+}

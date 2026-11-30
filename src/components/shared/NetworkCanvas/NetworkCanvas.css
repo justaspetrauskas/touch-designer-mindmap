@@ -1,0 +1,25 @@
+.NetworkCanvas {
+  overflow-x: auto;
+  padding: var(--space-2);
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--color-grid-line) var(--size-px), transparent var(--size-px)),
+    linear-gradient(90deg, var(--color-grid-line) var(--size-px), transparent var(--size-px));
+  background-size: var(--size-grid-small) var(--size-grid-small);
+  border: var(--size-border) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.NetworkCanvas-svg {
+  max-width: none;
+}
+
+.NetworkCanvas-edge {
+  fill: none;
+  stroke: var(--color-map-line);
+  stroke-width: var(--size-map-line);
+}
+
+.NetworkCanvas-edge--reference {
+  stroke-dasharray: var(--size-network-reference-dash);
+}

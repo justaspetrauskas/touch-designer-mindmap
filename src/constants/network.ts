@@ -1,8 +1,7 @@
 export const networkLayout = {
-  columnWidth: 150,
-  rowHeight: 64,
+  columnWidth: 158,
   rowGap: 20,
-  nodeWidth: 124,
+  nodeWidth: 132,
   nodeHeight: 44,
   padding: 8,
   familyBarWidth: 6,

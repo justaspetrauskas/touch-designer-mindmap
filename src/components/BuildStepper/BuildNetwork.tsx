@@ -1,12 +1,11 @@
-import clsx from 'clsx'
-import { useEffect, useRef, type KeyboardEvent } from 'react'
-import { mapKeys } from '@/constants/map'
+import { useEffect, useRef } from 'react'
+import NetworkBox from '@/components/shared/NetworkBox/NetworkBox'
+import NetworkCanvas from '@/components/shared/NetworkCanvas/NetworkCanvas'
 import { networkLayout as size } from '@/constants/network'
 import { uiText } from '@/constants/uiText'
 import type { Build, NodeId } from '@/content/types'
 import { getOperator } from '@/lib/contentIndex'
 import { layoutNetwork } from '@/lib/networkLayout'
-import '@/components/BuildStepper/BuildNetwork.css'
 
 type BuildNetworkProps = {
   build: Build
@@ -15,70 +14,48 @@ type BuildNetworkProps = {
 }
 
 export default function BuildNetwork({ build, step, onOpenOperator }: BuildNetworkProps) {
-  const layout = layoutNetwork(build)
-  const visible = layout.nodes.filter((node) => node.index <= step)
+  const layout = layoutNetwork(
+    build.steps.map((buildStep) => ({
+      id: buildStep.id,
+      step: buildStep,
+      inputs: buildStep.inputs.map((id) => ({ id, kind: 'wire' as const })),
+      height: size.nodeHeight,
+    })),
+  )
   const currentRef = useRef<SVGGElement>(null)
 
   useEffect(() => {
     currentRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }, [build.id, step])
 
-  function handleKeyDown(event: KeyboardEvent<SVGGElement>, id: NodeId) {
-    if (!(mapKeys.activate as readonly string[]).includes(event.key)) return
-    event.preventDefault()
-    onOpenOperator(id)
-  }
-
   return (
-    <div className="BuildNetwork">
-      <svg
-        className="BuildNetwork-canvas"
-        width={layout.width}
-        height={layout.height}
-        viewBox={`0 0 ${layout.width} ${layout.height}`}
-        role="group"
-        aria-label={uiText.buildNetworkLabel(build.title)}
-      >
-        {layout.edges
-          .filter((edge) => edge.toIndex <= step)
-          .map((edge) => (
-            <path key={edge.id} className="BuildNetwork-edge" d={edge.path} />
-          ))}
-        {visible.map(({ step: buildStep, index, x, y }) => {
+    <NetworkCanvas
+      width={layout.width}
+      height={layout.height}
+      label={uiText.buildNetworkLabel(build.title)}
+      edges={layout.edges.filter((edge) => edge.toIndex <= step)}
+    >
+      {layout.nodes
+        .filter((node) => node.index <= step)
+        .map(({ item: { step: buildStep }, index, x, y }) => {
           const operator = getOperator(buildStep.operator)
-          const from = buildStep.converts?.from ?? operator.family
           return (
-            <g
+            <NetworkBox
               key={buildStep.id}
               ref={index === step ? currentRef : undefined}
-              className={clsx(
-                'BuildNetwork-node',
-                `BuildNetwork-node--${operator.family}`,
-                index === step && 'BuildNetwork-node--current',
-              )}
-              transform={`translate(${x}, ${y})`}
-              role="button"
-              tabIndex={0}
-              aria-label={`${buildStep.name}, ${operator.label}`}
-              onClick={() => onOpenOperator(buildStep.operator)}
-              onKeyDown={(event) => handleKeyDown(event, buildStep.operator)}
-            >
-              <rect className="BuildNetwork-box" width={size.nodeWidth} height={size.nodeHeight} />
-              <rect
-                className={clsx('BuildNetwork-bar', `BuildNetwork-bar--${from}`)}
-                width={size.familyBarWidth}
-                height={size.nodeHeight}
-              />
-              <text className="BuildNetwork-name" x={size.labelInsetX} y={size.nameBaseline}>
-                {buildStep.name}
-              </text>
-              <text className="BuildNetwork-type" x={size.labelInsetX} y={size.typeBaseline}>
-                {operator.label}
-              </text>
-            </g>
+              x={x}
+              y={y}
+              height={size.nodeHeight}
+              family={operator.family}
+              barFamily={buildStep.converts?.from ?? operator.family}
+              name={buildStep.name}
+              type={operator.label}
+              label={`${buildStep.name}, ${operator.label}`}
+              current={index === step}
+              onOpen={() => onOpenOperator(buildStep.operator)}
+            />
           )
         })}
-      </svg>
-    </div>
+    </NetworkCanvas>
   )
 }
