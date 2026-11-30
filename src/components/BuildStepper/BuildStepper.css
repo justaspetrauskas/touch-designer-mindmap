@@ -23,8 +23,10 @@
 }
 
 .BuildStepper-image {
+  align-self: flex-start;
   max-height: var(--size-result-image);
   width: auto;
+  object-fit: contain;
   border-radius: var(--radius-md);
   background: var(--color-image-backdrop);
 }

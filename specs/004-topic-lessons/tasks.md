@@ -68,11 +68,11 @@ The build's `result` says the real thing moves, where it does.
 
 ## Phase 6: Polish
 
-- [ ] T017 Re-run `scripts/td/build_topic_lessons.py` in TouchDesigner, and save each build's result as WebP to `public/images/builds/` (`audio-bass-noise`, `feedback-trails`, `instanced-field`, `lit-box`). Let moving builds run a few seconds first
-- [ ] T018 Update the Noise lesson's "Where next" links and any other `soon:` content links to `topic:` ids, and update `README.md` (the TD scripts now need `SCRIPTS_DIR`)
-- [ ] T019 Browser: quickstart checks 1–5, and step every build checking that all settings are links
-- [ ] T020 [P] axe on each lesson (temporary file from the scratchpad, removed afterwards)
-- [ ] T021 Bundle ≤ 200 KB gzipped, then run all quickstart checks
+- [X] T017 Re-run `scripts/td/build_topic_lessons.py` in TouchDesigner, and save each build's result as WebP to `public/images/builds/` (`audio-bass-noise`, `feedback-trails`, `instanced-field`, `lit-box`). Let moving builds run a few seconds first
+- [X] T018 Update the Noise lesson's "Where next" links and any other `soon:` content links to `topic:` ids, and update `README.md` (the TD scripts now need `SCRIPTS_DIR`)
+- [X] T019 Browser: quickstart checks 1–5, and step every build checking that all settings are links
+- [X] T020 [P] axe on each lesson (temporary file from the scratchpad, removed afterwards)
+- [X] T021 Bundle ≤ 200 KB gzipped, then run all quickstart checks
 
 ## Dependencies
 

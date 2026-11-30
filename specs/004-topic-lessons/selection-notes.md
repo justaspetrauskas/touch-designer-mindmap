@@ -16,3 +16,16 @@ unless explained).
 
 Checked against TouchDesigner 2025.33230: Trim CHOP menus (Unit Values: abs/rel/cur/slice; Discard:
 exterior/interior), Feedback TOP Reset (0 = feedback on, 1 = pass input through).
+
+## Final checks (T017–T021, 2026-12-01)
+
+- All four builds rebuilt in TouchDesigner 2025.33230 from `scripts/td/build_topic_lessons.py`, and result
+  images captured: audio on a beat (drive 0.48), feedback after trails had built up.
+- Browser: 4 of 4 topics open their lesson. 73 of 73 build settings link. Every result image loads and
+  says the real thing moves. `?node=soon:feedback` opens the feedback lesson. The Noise lesson's
+  "Where next" points at the new lessons.
+- Fixed in passing: result images were stretched (720 × 720 drawn at 527 × 360) since the pilot,
+  because the flex layout stretched their width while their height was capped. They now keep their
+  aspect ratio.
+- axe 4.14.1: no violations on the four lessons and the Feedback TOP.
+- Bundle: 159.5 KB gzipped (target 200 KB).
