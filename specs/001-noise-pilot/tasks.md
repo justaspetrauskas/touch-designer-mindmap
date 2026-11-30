@@ -277,8 +277,8 @@ description: "Task list for the Noise pilot"
 
 **Independent Test**: quickstart checks 10–11. Move every control and see an immediate change. Seed jumps, Translate flows. Without WebGL2, a fallback is shown
 
-- [ ] T057 [P] [US4] Create `src/constants/playground.ts`. It holds the control ids (`seed`, `period`, `harmonics`, `roughness`, `exponent`, `amplitude`, `offset`, `monochrome`, `translateZ`, `animate`), each with a TouchDesigner label, min, max, step and default matching the Noise TOP defaults from the export, plus the canvas resolution
-- [ ] T058 [P] [US4] Implement `src/lib/noiseShader.ts`. It exports vertex and fragment GLSL ES 3.0 source strings: a full-screen triangle, and 3D simplex noise (Stefan Gustavson / Ashima Arts, MIT) summed over harmonics with these mappings:
+- [X] T057 [P] [US4] Create `src/constants/playground.ts`. It holds the control ids (`seed`, `period`, `harmonics`, `roughness`, `exponent`, `amplitude`, `offset`, `monochrome`, `translateZ`, `animate`), each with a TouchDesigner label, min, max, step and default matching the Noise TOP defaults from the export, plus the canvas resolution
+- [X] T058 [P] [US4] Implement `src/lib/noiseShader.ts`. It exports vertex and fragment GLSL ES 3.0 source strings: a full-screen triangle, and 3D simplex noise (Stefan Gustavson / Ashima Arts, MIT) summed over harmonics with these mappings:
   - a fixed 2× step between harmonics, with roughness as the per-harmonic strength (TouchDesigner's own falloff for non-Harmonic-Summation types)
   - exponent applied with `pow`
   - amplitude and offset as final scale and bias
@@ -287,16 +287,16 @@ description: "Task list for the Noise pilot"
   - period as frequency scale
 
   Add `THIRD_PARTY_NOTICES.md` at the repo root with the simplex noise MIT notice.
-- [ ] T059 [US4] Implement `src/hooks/useNoiseRenderer.ts`. It takes a canvas ref and control values, creates a WebGL2 context, compiles `noiseShader`, and draws on change. While `animate` is on it uses a `requestAnimationFrame` loop that advances `translateZ`, paused when `useReducedMotion()` is true. It returns `{ supported: boolean }` and cleans up on unmount
-- [ ] T060 [P] [US4] Create `src/components/Playground/PlaygroundControls.tsx` and `PlaygroundControls.css`: labelled `<input type="range">` and checkbox controls from `src/constants/playground.ts`. The control matching the `par` prop is highlighted and receives focus
-- [ ] T061 [P] [US4] Create `src/components/Playground/PlaygroundFallback.tsx` and `PlaygroundFallback.css`: a static image `public/images/playground-fallback.webp` (captured from the playground at default settings) with a one-line message that the live preview needs WebGL2
-- [ ] T062 [US4] Create `src/components/Playground/Playground.tsx` and `Playground.css`. It contains:
+- [X] T059 [US4] Implement `src/hooks/useNoiseRenderer.ts`. It takes a canvas ref and control values, creates a WebGL2 context, compiles `noiseShader`, and draws on change. While `animate` is on it uses a `requestAnimationFrame` loop that advances `translateZ`, paused when `useReducedMotion()` is true. It returns `{ supported: boolean }` and cleans up on unmount
+- [X] T060 [P] [US4] Create `src/components/Playground/PlaygroundControls.tsx` and `PlaygroundControls.css`: labelled `<input type="range">` and checkbox controls from `src/constants/playground.ts`. The control matching the `par` prop is highlighted and receives focus
+- [X] T061 [P] [US4] Create `src/components/Playground/PlaygroundFallback.tsx` and `PlaygroundFallback.css`: a static image `public/images/playground-fallback.webp` (captured from the playground at default settings) with a one-line message that the live preview needs WebGL2
+- [X] T062 [US4] Create `src/components/Playground/Playground.tsx` and `Playground.css`. It contains:
   - the canvas, plus the visible label "Approximation of TouchDesigner's Noise TOP"
   - `PlaygroundControls`, or `PlaygroundFallback` when `supported` is false
   - a close `IconButton` (Lucide `X`)
   - local `useState` for the control values
-- [ ] T063 [US4] Add `playgroundControl` to the supported parameters in `src/content/operators/noiseTOP.ts`, and add a "Try it in the playground" button in `src/components/DetailPanel/DetailPanelExplainer.tsx` that calls `push({ node, play: 1, par })`. Add the same entry point (no `par`) in `src/components/LessonView/LessonView.tsx`
-- [ ] T064 [US4] Wire the playground into `src/App.tsx`: when URL `play=1`, render `Playground` over the panel view (contract rule 1), passing `par`. Closing it calls `push` without `play`/`par`
+- [X] T063 [US4] Playground control ids are the Noise TOP's own parameter names, so `src/lib/playground.ts` derives which parameters have a control (no extra content field). Add a "Try it in the playground" button in `src/components/DetailPanel/DetailPanelExplainer.tsx` that calls `push({ node, play: 1, par })`. Add the same entry point (no `par`) in `src/components/LessonView/LessonView.tsx`
+- [X] T064 [US4] Wire the playground into `src/App.tsx`: when URL `play=1`, render `Playground` over the panel view (contract rule 1), passing `par`. Closing it calls `push` without `play`/`par`
 
 **Checkpoint**: Gates pass. quickstart checks 10–11 pass, and all earlier checks still pass
 

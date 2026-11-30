@@ -1,0 +1,34 @@
+.PlaygroundControls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.PlaygroundControls-row {
+  display: grid;
+  grid-template-columns: var(--size-setting-label) 1fr var(--size-playground-value);
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+}
+
+.PlaygroundControls-row--toggle {
+  display: flex;
+}
+
+.PlaygroundControls-row--highlighted {
+  background: var(--color-highlight);
+}
+
+.PlaygroundControls-slider {
+  width: 100%;
+  accent-color: var(--color-text);
+}
+
+.PlaygroundControls-value {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

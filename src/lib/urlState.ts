@@ -1,4 +1,5 @@
 import { playOpenValue, urlParamOrder, urlParams, type UrlParamKey } from '@/constants/urlParams'
+import type { PlaygroundControlId } from '@/constants/playground'
 import type { NodeId } from '@/content/types'
 
 export type UrlParams = Partial<Record<UrlParamKey, string | number>>
@@ -11,7 +12,7 @@ export type PanelView =
 
 export type UrlState = {
   view: PanelView
-  play: { par?: string } | null
+  play: { par?: PlaygroundControlId } | null
   unknown: string[]
 }
 
@@ -20,7 +21,7 @@ export type KnownContent = {
   buildStepCount: (lesson: string, build: string) => number | undefined
   isLesson: (lesson: string) => boolean
   isGoal: (goal: string) => boolean
-  isPlaygroundControl: (par: string) => boolean
+  isPlaygroundControl: (par: string) => par is PlaygroundControlId
 }
 
 function clampStep(raw: string | null, count: number): number {

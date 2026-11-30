@@ -19,6 +19,7 @@ import type {
   OperatorNodeId,
   ParameterNodeId,
 } from '@/content/types'
+import { isPlaygroundControl } from '@/lib/playground'
 import type { KnownContent } from '@/lib/urlState'
 
 export type MapNode =
@@ -194,7 +195,7 @@ export const knownContent: KnownContent = {
   isLesson: (lesson) => lessonById.has(lesson),
   buildStepCount: (lesson, build) => getBuildOrUndefined(lesson, build)?.steps.length,
   isGoal: (goal) => goalById.has(goal),
-  isPlaygroundControl: () => false,
+  isPlaygroundControl,
 }
 
 export function getLessonForNode(id: NodeId): Lesson | undefined {

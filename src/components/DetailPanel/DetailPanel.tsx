@@ -2,6 +2,7 @@ import Breadcrumb from '@/components/Breadcrumb/Breadcrumb'
 import DetailPanelChildren from '@/components/DetailPanel/DetailPanelChildren'
 import DetailPanelBody from '@/components/DetailPanel/DetailPanelBody'
 import GoalsList from '@/components/shared/GoalsList/GoalsList'
+import type { PlaygroundControlId } from '@/constants/playground'
 import { uiText } from '@/constants/uiText'
 import type { NodeId } from '@/content/types'
 import { getChildren, getLessonForNode, getNode, type MapNode } from '@/lib/contentIndex'
@@ -12,6 +13,7 @@ type DetailPanelProps = {
   onSelect: (id: NodeId) => void
   onOpenLesson: (lessonId: string) => void
   onOpenGoal: (goalId: string) => void
+  onOpenPlayground: (par: PlaygroundControlId) => void
 }
 
 function subtitle(node: MapNode): string | undefined {
@@ -31,7 +33,13 @@ function subtitle(node: MapNode): string | undefined {
   }
 }
 
-export default function DetailPanel({ selectedId, onSelect, onOpenLesson, onOpenGoal }: DetailPanelProps) {
+export default function DetailPanel({
+  selectedId,
+  onSelect,
+  onOpenLesson,
+  onOpenGoal,
+  onOpenPlayground,
+}: DetailPanelProps) {
   const node = getNode(selectedId)
   const lesson = getLessonForNode(selectedId)
   const children = getChildren(selectedId)
@@ -49,7 +57,7 @@ export default function DetailPanel({ selectedId, onSelect, onOpenLesson, onOpen
           {uiText.openLesson(node.label)}
         </button>
       )}
-      <DetailPanelBody node={node} />
+      <DetailPanelBody node={node} onOpenPlayground={onOpenPlayground} />
       {node.kind === 'root' && (
         <section className="DetailPanel-goals">
           <h3 className="DetailPanel-goalsHeading">{uiText.goalsHeading}</h3>

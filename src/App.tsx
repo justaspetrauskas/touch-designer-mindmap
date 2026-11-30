@@ -4,10 +4,12 @@ import clsx from 'clsx'
 import DetailPanel from '@/components/DetailPanel/DetailPanel'
 import GoalsMenu from '@/components/GoalsMenu/GoalsMenu'
 import GoalView from '@/components/GoalView/GoalView'
+import Playground from '@/components/Playground/Playground'
 import LessonView from '@/components/LessonView/LessonView'
 import MindMap from '@/components/MindMap/MindMap'
 import IconButton from '@/components/shared/IconButton/IconButton'
 import Notice from '@/components/shared/Notice/Notice'
+import type { PlaygroundControlId } from '@/constants/playground'
 import { uiText } from '@/constants/uiText'
 import type { LinkTarget, NodeId } from '@/content/types'
 import { useDismissible } from '@/hooks/useDismissible'
@@ -18,10 +20,10 @@ import '@/App.css'
 const noHighlights: NodeId[] = []
 
 export default function App() {
-  const { search, state, push, replace } = useUrlState()
+  const { search, state, params, push, replace } = useUrlState()
   const notice = useDismissible(search)
   const panel = useDismissible(search)
-  const panelOpen = state.view.kind !== 'root' && !panel.dismissed
+  const panelOpen = (state.view.kind !== 'root' || state.play !== null) && !panel.dismissed
   const { view } = state
   const lesson = view.kind === 'lesson' ? getLesson(view.lesson) : undefined
   const goal = view.kind === 'goal' ? getGoal(view.goal) : undefined
@@ -42,6 +44,14 @@ export default function App() {
 
   function handleOpenBuild(lessonId: string, build: string) {
     push({ lesson: lessonId, build, step: 0 })
+  }
+
+  function handleOpenPlayground(par?: PlaygroundControlId) {
+    push({ ...params, play: 1, par })
+  }
+
+  function handleClosePlayground() {
+    push({ ...params, play: undefined, par: undefined })
   }
 
   function handleFollow(target: LinkTarget) {
@@ -68,6 +78,13 @@ export default function App() {
           <div className="App-panelClose">
             <IconButton icon={X} label={uiText.closePanel} onClick={panel.dismiss} />
           </div>
+          {state.play !== null && (
+            <Playground
+              key={state.play.par ?? 'none'}
+              highlighted={state.play.par}
+              onClose={handleClosePlayground}
+            />
+          )}
           {goal !== undefined ? (
             <GoalView goal={goal} onOpenNode={handleSelect} onOpenBuild={handleOpenBuild} />
           ) : lesson !== undefined && view.kind === 'lesson' ? (
@@ -79,6 +96,7 @@ export default function App() {
               onStep={(build, step) => replace({ lesson: lesson.id, build, step })}
               onOpenNode={handleSelect}
               onFollow={handleFollow}
+              onOpenPlayground={() => handleOpenPlayground()}
             />
           ) : (
             <DetailPanel
@@ -86,6 +104,7 @@ export default function App() {
               onSelect={handleSelect}
               onOpenLesson={handleOpenLesson}
               onOpenGoal={handleOpenGoal}
+              onOpenPlayground={handleOpenPlayground}
             />
           )}
         </aside>

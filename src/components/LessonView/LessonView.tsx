@@ -18,6 +18,7 @@ type LessonViewProps = {
   onStep: (buildId: string, step: number) => void
   onOpenNode: (id: NodeId) => void
   onFollow: (target: LinkTarget) => void
+  onOpenPlayground: () => void
 }
 
 export default function LessonView({
@@ -28,6 +29,7 @@ export default function LessonView({
   onStep,
   onOpenNode,
   onFollow,
+  onOpenPlayground,
 }: LessonViewProps) {
   const build = lesson.builds.find((b) => b.id === buildId) ?? lesson.builds[0]
   const operatorLabel = getNode(lesson.operator).label
@@ -46,6 +48,9 @@ export default function LessonView({
         <h3 className="LessonSection-heading">{uiText.lessonAnatomy}</h3>
         <button type="button" className="LessonView-link" onClick={() => onOpenNode(lesson.operator)}>
           {uiText.lessonAnatomyLink(operatorLabel)}
+        </button>
+        <button type="button" className="LessonView-link" onClick={onOpenPlayground}>
+          {uiText.playgroundOpen}
         </button>
       </section>
 

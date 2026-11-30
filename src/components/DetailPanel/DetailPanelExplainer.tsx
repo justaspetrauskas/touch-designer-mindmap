@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, SlidersHorizontal } from 'lucide-react'
 import VisuallyHidden from '@/components/shared/VisuallyHidden/VisuallyHidden'
 import { uiText } from '@/constants/uiText'
 import type { Explainer } from '@/content/types'
@@ -8,17 +8,30 @@ type DetailPanelExplainerProps = {
   explainer: Explainer
   visualEffect?: string
   docsUrl?: string
+  onTryInPlayground?: () => void
 }
 
 function capitalise(text: string) {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
-export default function DetailPanelExplainer({ explainer, visualEffect, docsUrl }: DetailPanelExplainerProps) {
+export default function DetailPanelExplainer({
+  explainer,
+  visualEffect,
+  docsUrl,
+  onTryInPlayground,
+}: DetailPanelExplainerProps) {
   const { oneLiner, whenToUse, insteadOf, deeper } = explainer
   return (
     <div className="DetailPanelExplainer">
       <p className="DetailPanelExplainer-oneLiner">{oneLiner}</p>
+
+      {onTryInPlayground !== undefined && (
+        <button type="button" className="DetailPanelExplainer-try" onClick={onTryInPlayground}>
+          <SlidersHorizontal aria-hidden="true" />
+          {uiText.playgroundOpen}
+        </button>
+      )}
 
       {visualEffect !== undefined && (
         <section className="DetailPanelExplainer-section">

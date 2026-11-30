@@ -11,6 +11,7 @@
   border: var(--size-border) solid var(--color-border);
   border-radius: var(--radius-md);
   font-weight: var(--font-weight-medium);
+  white-space: nowrap;
   cursor: pointer;
 }
 
