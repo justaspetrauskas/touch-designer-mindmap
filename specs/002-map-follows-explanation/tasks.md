@@ -73,9 +73,9 @@ needed by US4 and live in that phase.
 
 **Independent Test**: quickstart checks 5–7.
 
-- [ ] T009 [P] [US2] Create `src/lib/selection.ts` with `selectedNodeFor(view: PanelView): NodeId` (type from `src/lib/urlState.ts`). `node` → its node; `lesson` with `build` set → `getBuild(view.lesson, view.build)?.steps[view.step]?.operator`, falling back to the lesson's operator when undefined or not a map node (`isNodeId`); `lesson` without `build` → `getLesson(view.lesson)?.operator ?? 'root'`; `goal` and `root` → `'root'`
-- [ ] T010 [US2] In `src/App.tsx`, replace the inline `selectedId` expression with `selectedNodeFor(view)`. Leave the `DetailPanel`/`LessonView` props as they are
-- [ ] T011 [US2] Run the gates, then quickstart checks 5–7, plus: step through every step of all three Noise builds and confirm the map selects the operator named in each step card (SC-002); in a lesson, "Back to Noise TOP" still returns to the Noise TOP panel, and stepping still replaces (not pushes) history
+- [X] T009 [P] [US2] Create `src/lib/selection.ts` with `selectedNodeFor(view: PanelView): NodeId` (type from `src/lib/urlState.ts`). `node` → its node; `lesson` with `build` set → `getBuild(view.lesson, view.build)?.steps[view.step]?.operator`, falling back to the lesson's operator when undefined or not a map node (`isNodeId`); `lesson` without `build` → `getLesson(view.lesson)?.operator ?? 'root'`; `goal` and `root` → `'root'`
+- [X] T010 [US2] In `src/App.tsx`, replace the inline `selectedId` expression with `selectedNodeFor(view)`. Leave the `DetailPanel`/`LessonView` props as they are
+- [X] T011 [US2] Run the gates, then quickstart checks 5–7, plus: step through every step of all three Noise builds and confirm the map selects the operator named in each step card (SC-002); in a lesson, "Back to Noise TOP" still returns to the Noise TOP panel, and stepping still replaces (not pushes) history
 
 **Checkpoint**: US1 and US2 both work; the URL contract is unchanged.
 
