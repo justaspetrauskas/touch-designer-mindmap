@@ -24,7 +24,7 @@ expression. Each operator type appears once per goal.
 
 ## Phase 3: US2 - Webcam feedback trails (P2)
 
-- [ ] T006 [US2] Write `src/content/goals/webcamTrails.ts` (Video Device In as the source, the movie stand-in named in its step; links: feedback trails)
+- [X] T006 [US2] Write `src/content/goals/webcamTrails.ts` (Video Device In as the source, the movie stand-in named in its step; links: feedback trails)
 
 ## Phase 4: US3 - Generative kaleidoscope (P3)
 
