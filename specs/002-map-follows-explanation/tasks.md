@@ -125,10 +125,10 @@ needed by US4 and live in that phase.
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T027 [P] Keyboard pass (quickstart 13): setting links, network boxes and parameter rows are reachable and operable with Enter/Space and show `--color-focus-ring`; the map stays keyboard-pannable. Fix in the owning component
-- [ ] T028 [P] Reduced-motion and mobile pass: with reduced motion on, no map animation anywhere; below the `md` breakpoint, setting and network links work from the panel overlay and Back returns to it
-- [ ] T029 Run `npm run typecheck` and `npm run build`; confirm the JS bundle is ≤ 150 KB gzip
-- [ ] T030 Run all 15 checks in [quickstart.md](./quickstart.md) and fix any failure
+- [X] T027 [P] Keyboard pass (quickstart 13): setting links, network boxes and parameter rows are reachable and operable with Enter/Space and show `--color-focus-ring`; the map stays keyboard-pannable. Fix in the owning component
+- [X] T028 [P] Reduced-motion and mobile pass: with reduced motion on, no map animation anywhere; below the `md` breakpoint, setting and network links work from the panel overlay and Back returns to it
+- [X] T029 Run `npm run typecheck` and `npm run build`; confirm the JS bundle is ≤ 150 KB gzip
+- [X] T030 Run all 15 checks in [quickstart.md](./quickstart.md) and fix any failure
 
 ---
 
