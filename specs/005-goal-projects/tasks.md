@@ -32,7 +32,7 @@ expression. Each operator type appears once per goal.
 
 ## Phase 5: US4 - Audio-reactive particles (P4)
 
-- [ ] T008 [US4] Write `src/content/goals/audioParticles.ts` (links: audio bass-noise)
+- [X] T008 [US4] Write `src/content/goals/audioParticles.ts` (links: audio bass-noise)
 
 ## Phase 6: Polish
 
