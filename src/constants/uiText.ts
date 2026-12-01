@@ -61,6 +61,7 @@ export const uiText = {
   skipToDetails: 'Skip to details',
   panelLabel: 'Details',
   resizePanel: 'Resize details panel',
+  panelWidthValue: (width: number) => `${width} pixels wide`,
   usedInHeading: 'Used in',
   usedInGoals: 'Goals',
   usedInLessons: 'Lesson builds',

@@ -1,0 +1,32 @@
+.PanelResizer {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .PanelResizer {
+    display: block;
+    position: relative;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .PanelResizer::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: var(--size-border);
+    background: var(--color-border);
+    transform: translateX(-50%);
+  }
+
+  .PanelResizer:hover::after,
+  .PanelResizer:focus-visible::after {
+    width: var(--size-resizer-line);
+    background: var(--color-focus-ring);
+  }
+
+  .PanelResizer:focus-visible {
+    outline-offset: calc(var(--size-focus-ring) * -1);
+  }
+}
