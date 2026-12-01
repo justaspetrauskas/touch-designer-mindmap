@@ -23,10 +23,10 @@ Components render only; logic goes in `src/hooks/` and `src/lib/`, values in `sr
 
 ## Phase 2: US1 - Drag the border to resize the panel (P1) 🎯 MVP
 
-- [ ] T007 [US1] Create `src/hooks/usePanelWidth.ts`: reads the store with `useSyncExternalStore`, handles pointer down/move/up with pointer capture (width = main's right edge minus `clientX`, clamped), arrow/Home/End keys, double-click reset, and returns the current, min and max values for ARIA
-- [ ] T008 [US1] Create `src/components/PanelResizer/PanelResizer.tsx` and `.css`: `role="separator"`, vertical, focusable, `aria-controls="details"`, value attributes, visually hidden label, visible focus ring, `touch-action: none`, hidden below 768px
-- [ ] T009 [US1] In `src/App.tsx` and `src/App.css`: put the resizer between map and panel, set `--panel-width` on `.App-main` only when a width is stored, and clamp the panel column in CSS (research R4) while keeping the lesson default wider
-- [ ] T010 [US1] Browser: quickstart checks 1–6
+- [X] T007 [US1] Create `src/hooks/usePanelWidth.ts`: reads the store with `useSyncExternalStore`, handles pointer down/move/up with pointer capture (width = main's right edge minus `clientX`, clamped), arrow/Home/End keys, double-click reset, and returns the current, min and max values for ARIA
+- [X] T008 [US1] Create `src/components/PanelResizer/PanelResizer.tsx` and `.css`: `role="separator"`, vertical, focusable, `aria-controls="details"`, value attributes, visually hidden label, visible focus ring, `touch-action: none`, hidden below 768px
+- [X] T009 [US1] In `src/App.tsx` and `src/App.css`: put the resizer between map and panel, set `--panel-width` on `.App-main` only when a width is stored, and clamp the panel column in CSS (research R4) while keeping the lesson default wider
+- [X] T010 [US1] Browser: quickstart checks 1–6
 
 **Checkpoint**: commit Phase 2.
 
