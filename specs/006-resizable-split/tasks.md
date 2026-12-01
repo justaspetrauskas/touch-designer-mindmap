@@ -40,9 +40,9 @@ Components render only; logic goes in `src/hooks/` and `src/lib/`, values in `sr
 
 ## Phase 4: US3 - See what an operator connects to (P3)
 
-- [ ] T014 [US3] Add `neighbourNetworkItems(id)` to `src/lib/operatorUsage.ts` (inputs, the operator, outputs as `NetworkItem`s for `layoutNetwork`)
-- [ ] T015 [US3] Create `src/components/DetailPanel/DetailPanelNeighbours.tsx` using `NetworkCanvas` and `NetworkBox` (current operator marked selected; boxes open their operator); left out when there are no neighbours
-- [ ] T016 [US3] Show it for operator nodes in `DetailPanel.tsx`, then browser: quickstart check 8, including Render TOP and Geometry COMP for width
+- [X] T014 [US3] Add `neighbourNetworkItems(id)` to `src/lib/operatorUsage.ts` (inputs, the operator, outputs as `NetworkItem`s for `layoutNetwork`)
+- [X] T015 [US3] Create `src/components/DetailPanel/DetailPanelNeighbours.tsx` using `NetworkCanvas` and `NetworkBox` (current operator marked selected; boxes open their operator); left out when there are no neighbours
+- [X] T016 [US3] Show it for operator nodes in `DetailPanel.tsx`, then browser: quickstart check 8, including Render TOP and Geometry COMP for width
 
 **Checkpoint**: commit Phase 4.
 
