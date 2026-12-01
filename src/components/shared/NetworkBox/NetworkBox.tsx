@@ -66,14 +66,16 @@ export default function NetworkBox({
       <rect className={clsx('NetworkBox-bar', `NetworkBox-bar--${barFamily}`)} width={size.familyBarWidth} height={height} />
       <g className="NetworkBox-header" {...(hasParams ? buttonProps(label, onOpen) : {})}>
         <rect className="NetworkBox-hit" x={size.familyBarWidth} width={hitWidth} height={size.nodeHeight} />
-        <text className={clsx('NetworkBox-name', `NetworkBox-name--${nameStyle}`)} x={size.labelInsetX} y={size.nameBaseline}>
-          {name}
+        <text x={size.labelInsetX}>
+          <tspan className={clsx('NetworkBox-name', `NetworkBox-name--${nameStyle}`)} x={size.labelInsetX} y={size.nameBaseline}>
+            {type === undefined ? name : `${name} `}
+          </tspan>
+          {type !== undefined && (
+            <tspan className="NetworkBox-type" x={size.labelInsetX} y={size.typeBaseline}>
+              {type}
+            </tspan>
+          )}
         </text>
-        {type !== undefined && (
-          <text className="NetworkBox-type" x={size.labelInsetX} y={size.typeBaseline}>
-            {type}
-          </text>
-        )}
       </g>
       {params.map((param, row) => (
         <g

@@ -7,12 +7,14 @@ import GoalView from '@/components/GoalView/GoalView'
 import Playground from '@/components/Playground/Playground'
 import LessonView from '@/components/LessonView/LessonView'
 import MindMap from '@/components/MindMap/MindMap'
+import PanelResizer from '@/components/PanelResizer/PanelResizer'
 import IconButton from '@/components/shared/IconButton/IconButton'
 import Notice from '@/components/shared/Notice/Notice'
 import type { PlaygroundControlId } from '@/constants/playground'
 import { uiText } from '@/constants/uiText'
 import type { LinkTarget, NodeId } from '@/content/types'
 import { useDismissible } from '@/hooks/useDismissible'
+import { usePanelWidth } from '@/hooks/usePanelWidth'
 import { useUrlState } from '@/hooks/useUrlState'
 import { getGoal, getLesson, getTopicLesson } from '@/lib/contentIndex'
 import { selectedNodeFor } from '@/lib/selection'
@@ -30,6 +32,7 @@ export default function App() {
   const goal = view.kind === 'goal' ? getGoal(view.goal) : undefined
   const highlightedIds = useMemo(() => goal?.path.map((step) => step.node) ?? noHighlights, [goal])
   const selectedId = selectedNodeFor(view)
+  const panelWidth = usePanelWidth(lesson !== undefined)
 
   function handleSelect(id: NodeId) {
     push(id === 'root' ? {} : { node: id })
@@ -71,10 +74,11 @@ export default function App() {
         <h1 className="App-title">{uiText.appTitle}</h1>
         <GoalsMenu onOpenGoal={handleOpenGoal} />
       </header>
-      <main className="App-main">
+      <main className="App-main" style={panelWidth.style}>
         <section className="App-map" aria-label={uiText.mapLabel}>
           <MindMap selectedId={selectedId} highlightedIds={highlightedIds} onSelect={handleSelect} />
         </section>
+        <PanelResizer controls="details" value={panelWidth.value} min={panelWidth.min} max={panelWidth.max} {...panelWidth.handlers} />
         <aside
           className={clsx('App-panel', panelOpen && 'App-panel--open', lesson !== undefined && 'App-panel--wide')}
           id="details"
@@ -110,6 +114,7 @@ export default function App() {
               onSelect={handleSelect}
               onOpenLesson={handleOpenLesson}
               onOpenGoal={handleOpenGoal}
+              onOpenBuild={handleOpenBuild}
               onOpenPlayground={handleOpenPlayground}
             />
           )}

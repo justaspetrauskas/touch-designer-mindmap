@@ -78,8 +78,20 @@
 
 @media (min-width: 768px) {
   .App-main {
-    grid-template-columns: 1fr var(--size-panel-width);
+    --panel-default: var(--size-panel-width);
+    grid-template-columns:
+      minmax(0, 1fr)
+      var(--size-resizer-width)
+      clamp(
+        var(--size-panel-min-width),
+        var(--panel-width, var(--panel-default)),
+        calc(100% - var(--size-map-min-width) - var(--size-resizer-width))
+      );
     grid-template-rows: 1fr;
+  }
+
+  .App-main:has(.App-panel--wide) {
+    --panel-default: var(--size-panel-width-wide);
   }
 
   .App-panel {
@@ -87,15 +99,10 @@
     min-height: 0;
     max-height: none;
     border-top: 0;
-    border-left: var(--size-border) solid var(--color-border);
     box-shadow: none;
   }
 
   .App-panelClose {
     display: none;
-  }
-
-  .App-main:has(.App-panel--wide) {
-    grid-template-columns: 1fr var(--size-panel-width-wide);
   }
 }
