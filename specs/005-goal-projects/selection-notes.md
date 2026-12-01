@@ -17,3 +17,13 @@ Parameter choices for operators added by this feature (feature 003's rules).
 Video Device In's list named the author's camera with a hardware ID. That was caught before it was
 committed. The Audio Device In's list (`BlackHole2ch_UID`, `BuiltInMicrophoneDevice`) was already
 committed in feature 003. It's removed going forward, but it remains in git history.
+
+## Final checks (T010–T011, 2026-12-01)
+
+- Browser: "I want to…" lists 5 goals. Each new goal shows its network, steps, lesson links and a
+  result image at its true aspect ratio, labelled as a still frame. The fabric goal still works
+  without an image. Network boxes open their operator. No console errors.
+- axe 4.14.1: no violations on the four new goals and the Point Generator POP.
+- Bundle: 166 KB gzipped (target 200 KB).
+- All four goals were rebuilt in TouchDesigner 2025.33230 by `scripts/td/build_goal_projects.py`.
+  The webcam project used the bundled stand-in video; no camera was switched on.
