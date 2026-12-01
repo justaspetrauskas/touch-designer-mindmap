@@ -112,6 +112,11 @@
   --size-focus-ring-offset: 2px;
   --size-panel-width: 400px;
   --size-panel-width-wide: 560px;
+  --size-panel-min-width: 400px;
+  --size-map-min-width: 320px;
+  --size-resizer-width: 8px;
+  --size-resizer-line: 2px;
+  --size-param-card-min: 180px;
   --size-goals-menu: 320px;
   --size-setting-label: 120px;
   --size-playground-value: 48px;

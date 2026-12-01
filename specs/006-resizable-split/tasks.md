@@ -12,12 +12,12 @@ Components render only; logic goes in `src/hooks/` and `src/lib/`, values in `sr
 
 ## Phase 1: Foundation
 
-- [ ] T001 [P] Add tokens `--size-panel-min-width` (400px), `--size-map-min-width` (320px), `--size-resizer-width` and `--size-param-card-min` to `src/styles/tokens.css`
-- [ ] T002 [P] Create `src/constants/panel.ts` with the keyboard step (32), the minimum widths as numbers matching the tokens, and the storage key
-- [ ] T003 [P] Add copy to `src/constants/uiText.ts`: resizer label, "Used in" heading, goals/lessons sub-labels, empty state, connections heading and network label, parameters heading
-- [ ] T004 Create `src/lib/panelWidth.ts`: parse and clamp, defensive load/save/remove of `localStorage`, and a store with `subscribe`, `getSnapshot`, `set`, `reset` (research R3)
-- [ ] T005 [P] Create `src/lib/operatorUsage.ts`: `getOperatorUsage(id)` and `getOperatorNeighbours(id)` built once from goals and lesson builds (data-model)
-- [ ] T006 Run `npm run typecheck`
+- [X] T001 [P] Add tokens `--size-panel-min-width` (400px), `--size-map-min-width` (320px), `--size-resizer-width` and `--size-param-card-min` to `src/styles/tokens.css`
+- [X] T002 [P] Create `src/constants/panel.ts` with the keyboard step (32), the minimum widths as numbers matching the tokens, and the storage key
+- [X] T003 [P] Add copy to `src/constants/uiText.ts`: resizer label, "Used in" heading, goals/lessons sub-labels, empty state, connections heading and network label, parameters heading
+- [X] T004 Create `src/lib/panelWidth.ts`: parse and clamp, defensive load/save/remove of `localStorage`, and a store with `subscribe`, `getSnapshot`, `set`, `reset` (research R3)
+- [X] T005 [P] Create `src/lib/operatorUsage.ts`: `getOperatorUsage(id)` and `getOperatorNeighbours(id)` built once from goals and lesson builds (data-model)
+- [X] T006 Run `npm run typecheck`
 
 **Checkpoint**: commit Phase 1.
 
