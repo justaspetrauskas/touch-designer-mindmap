@@ -48,8 +48,8 @@ Components render only; logic goes in `src/hooks/` and `src/lib/`, values in `sr
 
 ## Phase 5: US4 - Scan parameters at a glance (P4)
 
-- [ ] T017 [US4] Create `src/components/DetailPanel/DetailPanelParams.tsx` and `.css`: card grid (label and one-liner) that reflows with `auto-fill`; use it instead of `DetailPanelChildren` for operator nodes
-- [ ] T018 [US4] Browser: quickstart check 9
+- [X] T017 [US4] Create `src/components/DetailPanel/DetailPanelParams.tsx` and `.css`: card grid (label and one-liner) that reflows with `auto-fill`; use it instead of `DetailPanelChildren` for operator nodes
+- [X] T018 [US4] Browser: quickstart check 9
 
 **Checkpoint**: commit Phase 5.
 

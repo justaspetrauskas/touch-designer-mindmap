@@ -244,3 +244,16 @@ export function getTopicLesson(id: NodeId): Lesson | undefined {
   const node = nodes.get(id)
   return node?.kind === 'topic' ? lessonById.get(node.topic.lesson) : undefined
 }
+
+export function oneLinerOf(node: MapNode): string | undefined {
+  switch (node.kind) {
+    case 'parameter':
+      return node.parameter.oneLiner
+    case 'concept':
+      return node.concept.oneLiner
+    case 'operator':
+      return node.operator.oneLiner
+    default:
+      return undefined
+  }
+}

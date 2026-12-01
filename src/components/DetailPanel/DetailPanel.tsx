@@ -2,6 +2,7 @@ import Breadcrumb from '@/components/Breadcrumb/Breadcrumb'
 import DetailPanelChildren from '@/components/DetailPanel/DetailPanelChildren'
 import DetailPanelBody from '@/components/DetailPanel/DetailPanelBody'
 import DetailPanelNeighbours from '@/components/DetailPanel/DetailPanelNeighbours'
+import DetailPanelParams from '@/components/DetailPanel/DetailPanelParams'
 import DetailPanelUsedIn from '@/components/DetailPanel/DetailPanelUsedIn'
 import GoalsList from '@/components/shared/GoalsList/GoalsList'
 import type { PlaygroundControlId } from '@/constants/playground'
@@ -62,22 +63,24 @@ export default function DetailPanel({
         </button>
       )}
       <DetailPanelBody node={node} onOpenPlayground={onOpenPlayground} />
-      {node.kind === 'operator' && (
-        <>
-          <DetailPanelUsedIn operator={node.id} onOpenGoal={onOpenGoal} onOpenBuild={onOpenBuild} />
-          <DetailPanelNeighbours operator={node.id} onSelect={onSelect} />
-        </>
-      )}
       {node.kind === 'root' && (
         <section className="DetailPanel-goals">
           <h3 className="DetailPanel-goalsHeading">{uiText.goalsHeading}</h3>
           <GoalsList onOpenGoal={onOpenGoal} />
         </section>
       )}
-      {children.length > 0 ? (
+      {node.kind === 'operator' && children.length > 0 ? (
+        <DetailPanelParams nodes={children} onSelect={onSelect} />
+      ) : children.length > 0 ? (
         <DetailPanelChildren nodes={children} onSelect={onSelect} />
       ) : (
         node.kind === 'family' && <p className="DetailPanel-empty">{uiText.noChildrenYet}</p>
+      )}
+      {node.kind === 'operator' && (
+        <>
+          <DetailPanelUsedIn operator={node.id} onOpenGoal={onOpenGoal} onOpenBuild={onOpenBuild} />
+          <DetailPanelNeighbours operator={node.id} onSelect={onSelect} />
+        </>
       )}
     </article>
   )
