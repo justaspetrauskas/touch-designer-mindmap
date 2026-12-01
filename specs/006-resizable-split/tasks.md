@@ -32,9 +32,9 @@ Components render only; logic goes in `src/hooks/` and `src/lib/`, values in `sr
 
 ## Phase 3: US2 - See where an operator is used (P2)
 
-- [ ] T011 [US2] Create `src/components/DetailPanel/DetailPanelUsedIn.tsx` and `.css`: goals and lesson builds as buttons (open goal; open lesson at that build), or the empty state
-- [ ] T012 [US2] Show it for operator nodes in `src/components/DetailPanel/DetailPanel.tsx`, wiring `onOpenGoal` and a new `onOpenBuild` from `src/App.tsx`
-- [ ] T013 [US2] Browser: quickstart check 7
+- [X] T011 [US2] Create `src/components/DetailPanel/DetailPanelUsedIn.tsx` and `.css`: goals and lesson builds as buttons (open goal; open lesson at that build), or the empty state
+- [X] T012 [US2] Show it for operator nodes in `src/components/DetailPanel/DetailPanel.tsx`, wiring `onOpenGoal` and a new `onOpenBuild` from `src/App.tsx`
+- [X] T013 [US2] Browser: quickstart check 7
 
 **Checkpoint**: commit Phase 3.
 

@@ -65,7 +65,7 @@ export const uiText = {
   usedInHeading: 'Used in',
   usedInGoals: 'Goals',
   usedInLessons: 'Lesson builds',
-  usedInBuild: (lesson: string, build: string) => `${lesson}: ${build}`,
+  usedInBuild: (lesson: string, build: string) => `${build} (${lesson.split(':')[0]} lesson)`,
   usedInEmpty: 'No goal or lesson uses this operator yet. Its parameters below still explain what it does.',
   connectionsHeading: 'What it connects to',
   connectionsLabel: (label: string) => `Operators wired into and out of the ${label} in the goals and lessons`,

@@ -114,6 +114,7 @@ export default function App() {
               onSelect={handleSelect}
               onOpenLesson={handleOpenLesson}
               onOpenGoal={handleOpenGoal}
+              onOpenBuild={handleOpenBuild}
               onOpenPlayground={handleOpenPlayground}
             />
           )}
