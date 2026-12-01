@@ -55,9 +55,9 @@ Components render only; logic goes in `src/hooks/` and `src/lib/`, values in `sr
 
 ## Phase 6: Polish
 
-- [ ] T019 Run `npm run build`, check the bundle stays ≤ 200 KB gzipped, and check reduced motion (no transition on the panel width)
-- [ ] T020 axe on operator, lesson and goal views at default and widened widths (temporary file, removed afterwards); quickstart checks 10–12
-- [ ] T021 Mark the spec Status as Implemented
+- [X] T019 Run `npm run build`, check the bundle stays ≤ 200 KB gzipped, and check reduced motion (no transition on the panel width)
+- [X] T020 axe on operator, lesson and goal views at default and widened widths (temporary file, removed afterwards); quickstart checks 10–12
+- [X] T021 Mark the spec Status as Implemented
 
 **Checkpoint**: commit Phase 6.
 

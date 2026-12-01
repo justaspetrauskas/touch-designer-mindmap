@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-01
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "The right sidebar should be draggable to extend the width… there's a lot of empty space. I like seeing the connectivity and a simple way of showing different parts when choosing I want to, but I feel like it's not optimal." Direction agreed on 2026-12-01: option 1, a resizable split with a richer detail panel (the network-first canvas and focus view were set aside as possible later view modes).
 
