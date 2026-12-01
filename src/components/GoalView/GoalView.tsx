@@ -24,6 +24,17 @@ export default function GoalView({ goal, onOpenNode, onOpenBuild }: GoalViewProp
         <GoalNetwork goal={goal} onOpenNode={onOpenNode} />
       </section>
 
+      {goal.resultImage !== undefined && (
+        <figure className="GoalView-result">
+          <img className="GoalView-image" src={goal.resultImage} alt={goal.result ?? goal.title} />
+          {goal.result !== undefined && (
+            <figcaption className="GoalView-caption">
+              <strong>{uiText.goalResult}:</strong> {goal.result}
+            </figcaption>
+          )}
+        </figure>
+      )}
+
       <section className="GoalView-section">
         <h3 className="GoalView-heading">{uiText.goalPath}</h3>
         <ol className="GoalView-path">
@@ -38,19 +49,21 @@ export default function GoalView({ goal, onOpenNode, onOpenBuild }: GoalViewProp
         </ol>
       </section>
 
-      <section className="GoalView-section">
-        <h3 className="GoalView-heading">{uiText.goalBuilds}</h3>
-        {goal.builds.map(({ lesson, build }) => (
-          <button
-            key={`${lesson}/${build}`}
-            type="button"
-            className="GoalView-build"
-            onClick={() => onOpenBuild(lesson, build)}
-          >
-            {uiText.followBuild(getBuild(lesson, build)?.title ?? build)}
-          </button>
-        ))}
-      </section>
+      {goal.builds.length > 0 && (
+        <section className="GoalView-section">
+          <h3 className="GoalView-heading">{uiText.goalBuilds}</h3>
+          {goal.builds.map(({ lesson, build }) => (
+            <button
+              key={`${lesson}/${build}`}
+              type="button"
+              className="GoalView-build"
+              onClick={() => onOpenBuild(lesson, build)}
+            >
+              {uiText.followBuild(getBuild(lesson, build)?.title ?? build)}
+            </button>
+          ))}
+        </section>
+      )}
     </article>
   )
 }

@@ -12,10 +12,12 @@ OPERATOR_TYPES = [
     'pbrMAT',
     'geometryCOMP', 'cameraCOMP', 'lightCOMP', 'environmentlightCOMP',
     'feedbackTOP', 'circleTOP', 'boxSOP', 'trimCHOP',
+    'videodeviceinTOP', 'edgeTOP', 'mirrorTOP', 'pointgeneratorPOP', 'pointspriteMAT',
 ]
 
 NUMERIC_STYLES = {'Float', 'Int', 'XY', 'XYZ', 'XYZW', 'UV', 'UVW', 'WH', 'RGB', 'RGBA'}
 MENU_STYLES = {'Menu', 'StrMenu'}
+MACHINE_SPECIFIC_MENUS = {'device'}
 
 
 def literal(value):
@@ -35,7 +37,7 @@ def describe_par(par):
     if par.style in NUMERIC_STYLES:
         fields.append(('normMin', literal(par.normMin)))
         fields.append(('normMax', literal(par.normMax)))
-    if par.style in MENU_STYLES:
+    if par.style in MENU_STYLES and par.name not in MACHINE_SPECIFIC_MENUS:
         fields.append(('menuNames', json.dumps(list(par.menuNames or []))))
     return '{ ' + ', '.join('{}: {}'.format(k, v) for k, v in fields) + ' }'
 

@@ -46,6 +46,7 @@ export const uiText = {
   goalsButton: 'I want to…',
   goalsHeading: 'I want to…',
   goalLabel: 'Goal',
+  goalResult: 'Result',
   goalPath: 'The path',
   goalBuilds: 'Build the core',
   followBuild: (title: string) => `Follow the ${title} build`,
